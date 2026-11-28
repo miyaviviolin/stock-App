@@ -62,14 +62,14 @@
   <div class="screen" id="login-screen">
     <div></div>
     <div class="login-center">
-      <h1 class="login-title">🦷 ふくい歯科クリニック<br>　　在庫管理システム</h1>
+      <h1 class="login-title">🦷 在庫管理システム</h1>
       <div class="clock" id="clock">読み込み中...</div>
       <div style="text-align:left; font-size:13px; font-weight:bold; margin-bottom:6px;">職員名を選択してください</div>
       <select id="login-staff" style="margin-bottom:14px;"><option value="">-- 職員名を選択 --</option></select>
       <button type="button" class="btn" id="open-staff-btn" style="width:100%;">職員の登録・削除</button>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.2.0</span>
+      <span class="ver-text">Ver.1.2.1</span>
       <button type="button" class="btn btn-primary" id="enter-btn" style="padding:14px 36px; font-size:17px;">入室 ➡</button>
     </div>
   </div>
@@ -95,10 +95,10 @@
           <thead>
             <tr>
               <th style="width:9%;">注文先</th>
-              <th style="width:36%; text-align:left; padding-left:10px;">品名 / 発注点</th>
+              <th style="width:35%; text-align:left; padding-left:10px;">品名 / 発注点</th>
               <th style="width:13%;">現在数量</th>
               <th style="width:7%;">納品確認</th>
-              <th style="width:8%;">本日納品</th>
+              <th style="width:9%;">本日納品数</th>
               <th style="width:8%;">単価</th>
               <th style="width:8%;">確認者</th>
               <th style="width:6%;">確認日時</th>
@@ -110,7 +110,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.2.0</span>
+      <span class="ver-text">Ver.1.2.1</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -203,6 +203,10 @@
       var idx = vendors.findIndex(function(v){ return v.name === vName; });
       return PALETTE[(idx >= 0 ? idx : 0) % PALETTE.length];
     }
+    function getTodayPrefix() {
+      var now = new Date();
+      return now.getFullYear() + "/" + String(now.getMonth()+1).padStart(2,"0") + "/" + String(now.getDate()).padStart(2,"0");
+    }
     function updateClock() {
       var now = new Date();
       var w = ["日","月","火","水","木","金","土"][now.getDay()];
@@ -289,6 +293,15 @@
           return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:6px;border-radius:12px;box-shadow:inset 2px 2px 5px #dfd3b4;"><span>' + s.name + '</span><button type="button" class="btn btn-neu-sm" onclick="delS(\'' + s.name + '\')">削除</button></div>';
         }).join("") : '<p style="font-size:13px; color:#8c7b58; text-align:center;">登録されている職員はいません</p>';
         var r2 = await api("/inventory?select=*&order=id.asc"); if (!r2.ok) throw new Error(await r2.text()); items = await r2.json();
+
+        var today = getTodayPrefix();
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          if (it.delivery_checked && it.confirmed_at && it.confirmed_at.indexOf(today) !== 0) {
+            it.delivery_checked = false; it.confirmed_by = ""; it.confirmed_at = ""; it.last_added_qty = 0;
+            api("/inventory?id=eq." + it.id, { method: "PATCH", body: JSON.stringify({ delivery_checked: false, confirmed_by: "", confirmed_at: "", last_added_qty: 0 }) });
+          }
+        }
         renderTable();
         document.getElementById("status").innerText = "";
       } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
@@ -312,10 +325,14 @@
     };
     async function toggleDelivery(id, isChecked) {
       var target = items.find(function(x){ return x.id === id; });
-      var curQty = target ? Number(target.quantity || 0) : 0, addQty = target ? Number(target.today_delivery || 0) : 0;
+      var curQty = target ? Number(target.quantity || 0) : 0;
+      var addQty = target ? Number(target.today_delivery || 0) : 0;
+      var lastAdd = target ? Number(target.last_added_qty || 0) : 0;
       var now = new Date();
-      var ts = now.getFullYear() + "/" + String(now.getMonth()+1).padStart(2,"0") + "/" + String(now.getDate()).padStart(2,"0") + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
-      var payload = isChecked ? { delivery_checked: true, confirmed_by: currentUser, confirmed_at: ts, quantity: curQty + addQty, today_delivery: 0, dismissed_alert: false } : { delivery_checked: false, confirmed_by: "", confirmed_at: "" };
+      var ts = getTodayPrefix() + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+      var payload = isChecked
+        ? { delivery_checked: true, confirmed_by: currentUser, confirmed_at: ts, quantity: curQty + addQty, today_delivery: 0, last_added_qty: addQty, dismissed_alert: false }
+        : { delivery_checked: false, confirmed_by: "", confirmed_at: "", quantity: Math.max(0, curQty - lastAdd), today_delivery: addQty + lastAdd, last_added_qty: 0 };
       await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) }); await loadAll();
     }
     async function delItem(id) { if (confirm("この品目を削除しますか？")) { await api("/inventory?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
