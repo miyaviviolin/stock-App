@@ -101,11 +101,12 @@
           <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;"></span>
         </div>
         <div class="no-print" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <select id="filter-vendor" style="width:auto; padding:8px 12px; font-size:13px;"><option value="ALL">すべての注文先</option></select>
-          <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
-          <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
-          <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
-          <input type="text" id="item-search" placeholder="品名の一部でも検索できます" oninput="renderTable()" style="width:215px; padding:8px 12px; font-size:13px;">
+        <select id="filter-vendor" style="width:auto; padding:8px 12px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
+        <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
+        <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
+        <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
+        <input type="text" id="item-search" placeholder="品名で検索" oninput="renderTable()" style="width:170px; padding:8px 12px; font-size:13px;">
+
         </div>
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
@@ -322,7 +323,8 @@
         if (r0.ok) {
           vendors = await r0.json();
           var fv = document.getElementById("filter-vendor"), oldFv = fv.value;
-          fv.innerHTML = '<option value="ALL">すべての注文先</option>' + vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("");
+          fv.innerHTML = '<option value="ALL">すべての注文先を表示</option>' + vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("");
+
           if (vendors.some(function(v){ return v.name === oldFv; })) fv.value = oldFv;
           var iv = document.getElementById("in-vendor"), oldIv = iv.value;
           iv.innerHTML = vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("") + '<option value="__ADD_V__">＋ 新しい業者を追加</option>';
