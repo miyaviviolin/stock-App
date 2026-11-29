@@ -40,6 +40,7 @@
     td { background: #fbf4df; padding: 5px 6px; text-align: center; font-size: 13px; font-weight: bold; box-shadow: 0 2px 4px #dfd3b4; height: 38px; }
     td:first-child { border-radius: 10px 0 0 10px; }
     td:last-child { border-radius: 0 10px 10px 0; }
+    .bold-sep { border-right: 3px solid #9c7a3c !important; }
     .vendor-tag { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 12px; min-width: 60px; }
     .maker-tag { display: inline-block; font-size: 11px; color: #744210; background: #f3e5c0; padding: 1px 6px; border-radius: 6px; margin-left: 6px; }
     .name-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
@@ -83,7 +84,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.2.9</span>
+      <span class="ver-text">Ver.1.3.0</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -111,10 +112,10 @@
             <tr>
               <th style="width:9%;">注文先</th>
               <th style="width:37%; text-align:left; padding-left:10px;">品名（メーカー） / 発注点</th>
-              <th style="width:12%;">現在数量</th>
-              <th style="width:7%;">納品確認</th>
+              <th class="bold-sep" style="width:12%;">現在数量</th>
               <th style="width:8%;">本日納品数</th>
               <th style="width:8%;">単価</th>
+              <th style="width:7%;">納品確認</th>
               <th style="width:8%;">確認者</th>
               <th style="width:6%;">確認日時</th>
               <th class="no-print" style="width:5%;">操作</th>
@@ -125,7 +126,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.2.9</span>
+      <span class="ver-text">Ver.1.3.0</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -293,10 +294,10 @@
           '<td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
           '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + makerHtml + ' ' + statusBadge + '</div>' +
           '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitStr + 'で注文予定</span></div></td>' +
-          '<td><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + unitStr + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
-          '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
+          '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + unitStr + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e;">' + (tdQty > 0 ? '+' + tdQty + unitStr : '-') + '</td>' +
           '<td style="font-size:12px;">' + priceStr + '</td>' +
+          '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
           '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td>' +
           '<td style="font-size:11px; color:#5a7180;">' + (it.confirmed_at || '-') + '</td>' +
           '<td class="no-print"><button type="button" class="btn btn-neu-sm" onclick="delItem(' + it.id + ')">削除</button></td>' +
