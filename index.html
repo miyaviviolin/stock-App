@@ -23,7 +23,8 @@
     * { box-sizing: border-box; font-family: sans-serif; }
     body { margin: 0; padding: 10px; background: #fbf4df; color: #4a4231; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; touch-action: manipulation; }
     .screen { width: 100%; max-width: 1280px; background: #fbf4df; border-radius: 22px; padding: 14px 20px; box-shadow: 10px 10px 20px #dfd3b4, -10px -10px 20px #ffffff; display: flex; flex-direction: column; justify-content: space-between; }
-    #main-screen { min-height: calc(100vh - 20px); }
+    #main-screen { height: calc(100vh - 20px); overflow: hidden; }
+    .main-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
     .btn { background: #fbf4df; border: none; border-radius: 12px; padding: 9px 14px; font-weight: bold; color: #4a4231; cursor: pointer; box-shadow: 3px 3px 6px #dfd3b4, -3px -3px 6px #ffffff; font-size: 13px; }
     .btn:active { box-shadow: inset 2px 2px 5px #dfd3b4, inset -2px -2px 5px #ffffff; }
     .btn-primary { background: #f39c12; color: #fff; transition: opacity 0.2s; }
@@ -33,10 +34,10 @@
     .login-center { max-width: 720px; width: 100%; margin: 0 auto; text-align: center; }
     .login-title { font-size: 32px; color: #b7791f; margin: 0 0 8px; line-height: 1.25; }
     .clock { font-size: 18px; font-weight: bold; color: #744210; max-width: 420px; margin: 0 auto 10px; padding: 8px; border-radius: 14px; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid #ebdcb9; }
-    .table-wrap { overflow-x: auto; flex: 1; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid #ebdcb9; }
+    .table-wrap { overflow: auto; flex: 1; min-height: 0; padding-right: 4px; }
     table { width: 100%; border-collapse: separate; border-spacing: 0 5px; min-width: 980px; }
-    th { text-align: center; font-size: 12px; color: #744210; padding: 4px; font-weight: bold; }
+    th { position: sticky; top: 0; z-index: 10; background: #fbf4df; text-align: center; font-size: 12px; color: #744210; padding: 6px 4px; font-weight: bold; box-shadow: 0 2px 3px rgba(223, 211, 180, 0.5); }
     td { background: #fbf4df; padding: 5px 6px; text-align: center; font-size: 13px; font-weight: bold; box-shadow: 0 2px 4px #dfd3b4; height: 38px; }
     td:first-child { border-radius: 10px 0 0 10px; }
     td:last-child { border-radius: 0 10px 10px 0; }
@@ -46,17 +47,18 @@
     .name-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
     .alert-box { display: inline-flex; align-items: center; gap: 4px; background: #fff5f5; border: 1px solid #feb2b2; color: #c53030; padding: 2px 6px; border-radius: 8px; font-size: 11px; }
     .alert-sel { width: auto; padding: 2px 4px; font-size: 11px; border-radius: 6px; box-shadow: inset 1px 1px 3px #dfd3b4; }
-   .qty-cell { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 20px; padding: 0 6px; }
-  .qty-num { font-size: 15px; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
-
+    .qty-cell { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 14px; padding: 0 6px; }
+    .qty-num { font-size: 15px; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
     .qty-num.low { color: #e53e3e; }
     .chk-big { width: 20px; height: 20px; accent-color: #f39c12; cursor: pointer; }
-    .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; padding-top: 4px; }
+    .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-top: 4px; }
     .ver-text { font-size: 14px; color: #97835c; font-weight: bold; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-body { width: 100%; max-width: 480px; background: #fbf4df; border-radius: 22px; padding: 22px; box-shadow: 8px 8px 16px #b8aa88; }
     @media print {
-      body { background: #fff !important; padding: 0 !important; }
+      body { background: #fff !important; padding: 0 !important; height: auto !important; }
+      #main-screen { height: auto !important; overflow: visible !important; }
+      .table-wrap { overflow: visible !important; }
       .screen { box-shadow: none !important; background: #fff !important; padding: 0 !important; }
       .no-print { display: none !important; }
       td { box-shadow: none !important; border-bottom: 1px solid #ccc !important; background: #fff !important; }
@@ -85,14 +87,14 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.0</span>
+      <span class="ver-text">Ver.1.3.1</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
 
   <div class="screen" id="main-screen" style="display:none;">
-    <div style="display:flex; flex-direction:column; flex:1;">
+    <div class="main-body">
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px;">
           <strong style="font-size:19px; color:#b7791f;">🦷 在庫管理一覧</strong>
@@ -103,17 +105,18 @@
           <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
           <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
           <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
+          <input type="text" id="item-search" placeholder="品名の一部でも検索できます" oninput="renderTable()" style="width:215px; padding:8px 12px; font-size:13px;">
         </div>
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
-      <div id="active-consult-bar" class="no-print" style="margin-bottom:6px;"></div>
+      <div id="active-consult-bar" class="no-print" style="margin-bottom:4px;"></div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th style="width:9%;">注文先</th>
-              <th style="width:37%; text-align:left; padding-left:10px;">品名（メーカー） / 発注点</th>
-              <th class="bold-sep" style="width:12%;">現在数量</th>
+              <th style="width:36%; text-align:left; padding-left:10px;">品名（メーカー） / 発注点</th>
+              <th class="bold-sep" style="width:13%;">現在数量</th>
               <th style="width:8%;">本日納品数</th>
               <th style="width:8%;">単価</th>
               <th style="width:7%;">納品確認</th>
@@ -127,7 +130,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.0</span>
+      <span class="ver-text">Ver.1.3.1</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -266,10 +269,18 @@
     }
     function renderTable() {
       var fv = document.getElementById("filter-vendor").value;
-      var filtered = items.filter(function(it){ return fv === "ALL" || it.vendor === fv; });
+      var q = document.getElementById("item-search").value.trim().toLowerCase();
+      var filtered = items.filter(function(it){
+        var matchV = (fv === "ALL" || it.vendor === fv);
+        if (!matchV) return false;
+        if (!q) return true;
+        var inName = it.item_name && it.item_name.toLowerCase().indexOf(q) !== -1;
+        var inMaker = it.maker && it.maker.toLowerCase().indexOf(q) !== -1;
+        return inName || inMaker;
+      });
       var tbody = document.getElementById("item-tbody");
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="border-radius:10px; color:#8c7b58; padding:18px;">登録されている品目はありません</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="border-radius:10px; color:#8c7b58; padding:18px;">該当する品目はありません</td></tr>';
         return;
       }
       tbody.innerHTML = filtered.map(function(it) {
