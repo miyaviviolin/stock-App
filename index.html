@@ -50,10 +50,13 @@
     .qty-num { font-size: 15px; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
     .qty-num.low { color: #e53e3e; }
     .chk-big { width: 20px; height: 20px; accent-color: #f39c12; cursor: pointer; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0 14px; }
+    .cat-chip { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px; background: #fbf4df; box-shadow: 2px 2px 5px #dfd3b4, -2px -2px 5px #ffffff; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .cat-chip input { width: 15px; height: 15px; accent-color: #f39c12; margin: 0; }
     .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-top: 4px; }
     .ver-text { font-size: 14px; color: #97835c; font-weight: bold; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-body { width: 100%; max-width: 480px; background: #fbf4df; border-radius: 22px; padding: 22px; box-shadow: 8px 8px 16px #b8aa88; }
+    .modal-body { width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; background: #fbf4df; border-radius: 22px; padding: 20px 22px; box-shadow: 8px 8px 16px #b8aa88; }
     @media print {
       body { background: #fff !important; padding: 0 !important; height: auto !important; }
       #main-screen { height: auto !important; overflow: visible !important; }
@@ -79,14 +82,14 @@
       <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#b7791f; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
-          <div>①   職員名を選択</div>
+          <div>① 職員名を選択</div>
           <div>② 【入室】ボタンを押下</div>
         </div>
         <div style="margin-top:8px;">※職員名の新規登録や削除は<br>右上のボタンから行えます</div>
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.2</span>
+      <span class="ver-text">Ver.1.3.3</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -99,12 +102,21 @@
           <strong style="font-size:19px; color:#b7791f;">🦷 在庫管理一覧</strong>
           <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;"></span>
         </div>
-        <div class="no-print" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <select id="filter-vendor" style="width:auto; padding:8px 12px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
+        <div class="no-print" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <select id="filter-vendor" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
+          <select id="filter-cat" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
+            <option value="ALL">すべての分類を表示</option>
+            <option value="治療・治療補助材料">治療・治療補助材料</option>
+            <option value="衛生士材料">衛生士材料</option>
+            <option value="洗浄消毒衛生材料">洗浄消毒衛生材料</option>
+            <option value="技工材料">技工材料</option>
+            <option value="受付販売品">受付販売品</option>
+            <option value="その他">その他</option>
+          </select>
           <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
           <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
           <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
-          <input type="text" id="item-search" placeholder="品名で検索" oninput="renderTable()" style="width:170px; padding:8px 12px; font-size:13px;">
+          <input type="text" id="item-search" placeholder="品名で検索" oninput="renderTable()" style="width:150px; padding:8px 10px; font-size:13px;">
         </div>
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
@@ -130,22 +142,31 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.2</span>
+      <span class="ver-text">Ver.1.3.3</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
   <div class="modal" id="item-modal">
     <div class="modal-body">
-      <h3 style="margin:0 0 14px; text-align:center; color:#b7791f;">新規品目の登録</h3>
+      <h3 style="margin:0 0 12px; text-align:center; color:#b7791f;">新規品目の登録</h3>
       <label style="font-size:13px; font-weight:bold;">注文先</label>
-      <select id="in-vendor" style="margin:6px 0 10px;"></select>
-      <div id="new-vendor-box" style="display:none; margin-bottom:12px; padding:10px; border-radius:12px; box-shadow:inset 2px 2px 5px #dfd3b4;">
+      <select id="in-vendor" style="margin:4px 0 10px;"></select>
+      <div id="new-vendor-box" style="display:none; margin-bottom:10px; padding:10px; border-radius:12px; box-shadow:inset 2px 2px 5px #dfd3b4;">
         <div style="display:flex; gap:6px;">
           <input type="text" id="new-vendor-name" placeholder="新しい業者名を入力">
           <button type="button" class="btn btn-primary" id="add-vendor-btn" style="white-space:nowrap;">業者追加</button>
         </div>
       </div>
-      <div style="display:flex; gap:10px; margin-bottom:12px;">
+      <label style="font-size:13px; font-weight:bold;">分類（1つ選択）</label>
+      <div class="cat-grid">
+        <label class="cat-chip"><input type="radio" name="in-cat" value="治療・治療補助材料" checked onchange="checkItemReady()">治療・治療補助材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="衛生士材料" onchange="checkItemReady()">衛生士材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="洗浄消毒衛生材料" onchange="checkItemReady()">洗浄消毒衛生材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="技工材料" onchange="checkItemReady()">技工材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="受付販売品" onchange="checkItemReady()">受付販売品</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="その他" onchange="checkItemReady()">その他</label>
+      </div>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
         <div style="flex:1.4;">
           <label style="font-size:13px; font-weight:bold;">品名（必須）</label>
           <input type="text" id="in-name" oninput="checkItemReady()" placeholder="例：グローブ M" style="margin-top:4px;">
@@ -155,7 +176,7 @@
           <input type="text" id="in-maker" placeholder="例：GC / 松風" style="margin-top:4px;">
         </div>
       </div>
-      <div style="display:flex; gap:10px; align-items:flex-end; margin-bottom:16px;">
+      <div style="display:flex; gap:10px; align-items:flex-end; margin-bottom:14px;">
         <div style="flex:1;">
           <label style="font-size:12px; font-weight:bold;">現在数量（在庫数）</label>
           <input type="number" id="in-qty" value="1" min="0" oninput="checkItemReady()" style="margin-top:4px;">
@@ -164,12 +185,11 @@
           <label style="font-size:12px; font-weight:bold;">注文数量（0なら注文なし）</label>
           <input type="number" id="in-order-qty" value="0" min="0" oninput="checkItemReady()" style="margin-top:4px;">
         </div>
-        <div style="width:82px;">
+        <div style="width:88px;">
           <label style="font-size:12px; font-weight:bold;">単位</label>
-                 <select id="in-unit" style="margin-top:4px;">
-          <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="瓶">瓶</option><option value="組">組</option>
-        </select>
-
+          <select id="in-unit" style="margin-top:4px;">
+            <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="瓶">瓶</option><option value="組">組</option>
+          </select>
         </div>
       </div>
       <div style="display:flex; gap:10px;">
@@ -225,30 +245,35 @@
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
-    var currentUser = "", staffs = [], items = [], vendors = [], orderTargetId = null;
+    var currentUser = "", staffs = new Array(), items = new Array(), vendors = new Array(), orderTargetId = null;
 
     function checkStaffReady() {
       document.getElementById("enter-btn").disabled = !document.getElementById("login-staff").value;
     }
+    function getSelectedCat() {
+      var el = document.querySelector("input[name='in-cat']:checked");
+      return el ? el.value : "";
+    }
     function checkItemReady() {
       var v = document.getElementById("in-vendor").value;
+      var cat = getSelectedCat();
       var name = document.getElementById("in-name").value.trim();
       var q1 = document.getElementById("in-qty").value;
       var q2 = document.getElementById("in-order-qty").value;
-      var ok = v && v !== "__ADD_V__" && name !== "" && q1 !== "" && Number(q1) >= 0 && q2 !== "" && Number(q2) >= 0;
+      var ok = v && v !== "__ADD_V__" && cat !== "" && name !== "" && q1 !== "" && Number(q1) >= 0 && q2 !== "" && Number(q2) >= 0;
       document.getElementById("item-save").disabled = !ok;
     }
-    var PALETTE = [
+    var PALETTE = new Array(
       "background:#ffd6dc; color:#822736;",
       "background:#d0ebff; color:#1864ab;",
       "background:#d3f9d8; color:#2b8a3e;",
       "background:#e5dbff; color:#5f3dc4;",
       "background:#ffe8cc; color:#d9480f;",
       "background:#fff3bf; color:#8f5d00;"
-    ];
+    );
     function getVendorStyle(vName) {
       var idx = vendors.findIndex(function(v){ return v.name === vName; });
-      return PALETTE[(idx >= 0 ? idx : 0) % PALETTE.length];
+      return PALETTE.at((idx >= 0 ? idx : 0) % PALETTE.length);
     }
     function getTodayPrefix() {
       var now = new Date();
@@ -256,7 +281,7 @@
     }
     function updateClock() {
       var now = new Date();
-      var w = ["日","月","火","水","木","金","土"][now.getDay()];
+      var w = new Array("日","月","火","水","木","金","土").at(now.getDay());
       document.getElementById("clock").innerText = now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日(" + w + ") " +
         String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + ":" + String(now.getSeconds()).padStart(2,"0");
     }
@@ -270,10 +295,12 @@
     }
     function renderTable() {
       var fv = document.getElementById("filter-vendor").value;
+      var fc = document.getElementById("filter-cat").value;
       var q = document.getElementById("item-search").value.trim().toLowerCase();
       var filtered = items.filter(function(it){
-        var matchV = (fv === "ALL" || it.vendor === fv);
-        if (!matchV) return false;
+        if (fv !== "ALL" && it.vendor !== fv) return false;
+        var itemCat = it.category || "その他";
+        if (fc !== "ALL" && itemCat !== fc) return false;
         if (!q) return true;
         var inName = it.item_name && it.item_name.toLowerCase().indexOf(q) !== -1;
         var inMaker = it.maker && it.maker.toLowerCase().indexOf(q) !== -1;
@@ -354,7 +381,7 @@
 
         var today = getTodayPrefix();
         for (var i = 0; i < items.length; i++) {
-          var it = items[i];
+          var it = items.at(i);
           if (it.delivery_checked && it.confirmed_at && it.confirmed_at.indexOf(today) !== 0) {
             it.delivery_checked = false; it.confirmed_by = ""; it.confirmed_at = ""; it.last_added_qty = 0;
             api("/inventory?id=eq." + it.id, { method: "PATCH", body: JSON.stringify({ delivery_checked: false, confirmed_by: "", confirmed_at: "", last_added_qty: 0 }) });
@@ -421,10 +448,11 @@
     };
     document.getElementById("item-save").onclick = async function() {
       var vendor = document.getElementById("in-vendor").value; if (!vendor || vendor === "__ADD_V__") return alert("注文先を選択してください");
+      var cat = getSelectedCat(); if (!cat) return alert("分類を選択してください");
       var name = document.getElementById("in-name").value.trim(); if (!name) return alert("品名を入力してください");
       var maker = document.getElementById("in-maker").value.trim();
       var initQty = Number(document.getElementById("in-qty").value), orderQty = Number(document.getElementById("in-order-qty").value);
-      await api("/inventory", { method: "POST", body: JSON.stringify({ vendor: vendor, item_name: name, maker: maker, quantity: initQty, ordered_qty: orderQty, unit: document.getElementById("in-unit").value }) });
+      await api("/inventory", { method: "POST", body: JSON.stringify({ vendor: vendor, category: cat, item_name: name, maker: maker, quantity: initQty, ordered_qty: orderQty, unit: document.getElementById("in-unit").value }) });
       document.getElementById("in-name").value = ""; document.getElementById("in-maker").value = ""; document.getElementById("in-qty").value = "1"; document.getElementById("in-order-qty").value = "0"; checkItemReady(); document.getElementById("item-modal").style.display = "none"; await loadAll();
     };
     document.getElementById("open-staff-btn").onclick = function() { document.getElementById("staff-modal").style.display = "flex"; };
