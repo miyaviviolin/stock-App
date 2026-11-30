@@ -36,14 +36,13 @@
     .clock { font-size: 18px; font-weight: bold; color: #744210; max-width: 420px; margin: 0 auto 10px; padding: 8px; border-radius: 14px; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; }
     .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid #ebdcb9; }
     .table-wrap { overflow: auto; flex: 1; min-height: 0; padding-right: 4px; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0 5px; min-width: 980px; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 5px; min-width: 1020px; }
     th { position: sticky; top: 0; z-index: 10; background: #fbf4df; text-align: center; font-size: 12px; color: #744210; padding: 6px 4px; font-weight: bold; box-shadow: 0 2px 3px rgba(223, 211, 180, 0.5); }
     td { background: #fbf4df; padding: 5px 6px; text-align: center; font-size: 13px; font-weight: bold; box-shadow: 0 2px 4px #dfd3b4; height: 38px; }
     td:first-child { border-radius: 10px 0 0 10px; }
     td:last-child { border-radius: 0 10px 10px 0; }
     .bold-sep { border-right: 3px solid #9c7a3c !important; }
     .vendor-tag { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 12px; min-width: 60px; }
-    .maker-tag { display: inline-block; font-size: 11px; color: #744210; background: #f3e5c0; padding: 1px 6px; border-radius: 6px; margin-left: 6px; }
     .name-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
     .alert-box { display: inline-flex; align-items: center; gap: 4px; background: #fff5f5; border: 1px solid #feb2b2; color: #c53030; padding: 2px 6px; border-radius: 8px; font-size: 11px; }
     .alert-sel { width: auto; padding: 2px 4px; font-size: 11px; border-radius: 6px; box-shadow: inset 1px 1px 3px #dfd3b4; }
@@ -80,14 +79,14 @@
       <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#b7791f; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
-          <div>①  職員名を選択</div>
+          <div>① 職員名を選択</div>
           <div>② 【入室】ボタンを押下</div>
         </div>
         <div style="margin-top:8px;">※職員名の新規登録や削除は<br>右上のボタンから行えます</div>
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.1</span>
+      <span class="ver-text">Ver.1.3.2</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -101,12 +100,11 @@
           <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;"></span>
         </div>
         <div class="no-print" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <select id="filter-vendor" style="width:auto; padding:8px 12px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
-        <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
-        <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
-        <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
-        <input type="text" id="item-search" placeholder="品名で検索" oninput="renderTable()" style="width:170px; padding:8px 12px; font-size:13px;">
-
+          <select id="filter-vendor" style="width:auto; padding:8px 12px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
+          <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
+          <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
+          <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
+          <input type="text" id="item-search" placeholder="品名で検索" oninput="renderTable()" style="width:170px; padding:8px 12px; font-size:13px;">
         </div>
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
@@ -115,9 +113,10 @@
         <table>
           <thead>
             <tr>
-              <th style="width:9%;">注文先</th>
-              <th style="width:36%; text-align:left; padding-left:10px;">品名（メーカー） / 発注点</th>
-              <th class="bold-sep" style="width:13%;">現在数量</th>
+              <th style="width:8%;">注文先</th>
+              <th style="width:28%; text-align:left; padding-left:10px;">品名 / 発注点</th>
+              <th style="width:10%;">メーカー名</th>
+              <th class="bold-sep" style="width:12%;">現在数量</th>
               <th style="width:8%;">本日納品数</th>
               <th style="width:8%;">単価</th>
               <th style="width:7%;">納品確認</th>
@@ -131,7 +130,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.1</span>
+      <span class="ver-text">Ver.1.3.2</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -281,7 +280,7 @@
       });
       var tbody = document.getElementById("item-tbody");
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="border-radius:10px; color:#8c7b58; padding:18px;">該当する品目はありません</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="border-radius:10px; color:#8c7b58; padding:18px;">該当する品目はありません</td></tr>';
         return;
       }
       tbody.innerHTML = filtered.map(function(it) {
@@ -300,13 +299,14 @@
           statusBadge = '<span class="alert-box no-print">注文しますか？<button type="button" class="btn btn-neu-sm" style="background:#fc8181;color:#fff;padding:1px 6px;" onclick="openOrderModal(' + it.id + ')">はい</button><button type="button" class="btn btn-neu-sm" style="padding:1px 6px;" onclick="dismissAlert(' + it.id + ')">いいえ</button></span>';
         }
 
-        var makerHtml = it.maker ? '<span class="maker-tag">' + it.maker.replace(/</g,"&lt;") + '</span>' : '';
+        var makerStr = it.maker ? it.maker.replace(/</g,"&lt;") : '-';
         var priceStr = (it.unit_price !== null && it.unit_price !== undefined) ? Number(it.unit_price).toLocaleString() + '円' : '-';
 
         return '<tr>' +
           '<td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
-          '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + makerHtml + ' ' + statusBadge + '</div>' +
+          '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span> ' + statusBadge + '</div>' +
           '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitStr + 'で注文予定</span></div></td>' +
+          '<td style="font-size:12px; color:#5e523a;">' + makerStr + '</td>' +
           '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + unitStr + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e;">' + (tdQty > 0 ? '+' + tdQty + unitStr : '-') + '</td>' +
           '<td style="font-size:12px;">' + priceStr + '</td>' +
@@ -324,7 +324,6 @@
           vendors = await r0.json();
           var fv = document.getElementById("filter-vendor"), oldFv = fv.value;
           fv.innerHTML = '<option value="ALL">すべての注文先を表示</option>' + vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("");
-
           if (vendors.some(function(v){ return v.name === oldFv; })) fv.value = oldFv;
           var iv = document.getElementById("in-vendor"), oldIv = iv.value;
           iv.innerHTML = vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("") + '<option value="__ADD_V__">＋ 新しい業者を追加</option>';
