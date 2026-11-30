@@ -104,15 +104,18 @@
         </div>
         <div class="no-print" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <select id="filter-vendor" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
-          <select id="filter-cat" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
-            <option value="ALL">すべての分類を表示</option>
-            <option value="治療・治療補助材料">治療・治療補助材料</option>
-            <option value="衛生士材料">衛生士材料</option>
-            <option value="洗浄消毒衛生材料">洗浄消毒衛生材料</option>
-            <option value="技工材料">技工材料</option>
-            <option value="受付販売品">受付販売品</option>
-            <option value="その他">その他</option>
-          </select>
+                 <select id="filter-cat" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
+          <option value="ALL">すべての分類を表示</option>
+          <option value="治療・治療補助材料">治療・治療補助材料</option>
+          <option value="衛生士材料">衛生士材料</option>
+          <option value="洗浄消毒衛生材料">洗浄消毒衛生材料</option>
+          <option value="技工材料">技工材料</option>
+          <option value="受付販売品">受付販売品</option>
+          <option value="事務用品系">事務用品系</option>
+          <option value="その他">その他</option>
+        </select>
+
+      
           <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
           <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
           <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
@@ -157,15 +160,17 @@
           <button type="button" class="btn btn-primary" id="add-vendor-btn" style="white-space:nowrap;">業者追加</button>
         </div>
       </div>
-      <label style="font-size:13px; font-weight:bold;">分類（1つ選択）</label>
-      <div class="cat-grid">
-        <label class="cat-chip"><input type="radio" name="in-cat" value="治療・治療補助材料" checked onchange="checkItemReady()">治療・治療補助材料</label>
-        <label class="cat-chip"><input type="radio" name="in-cat" value="衛生士材料" onchange="checkItemReady()">衛生士材料</label>
-        <label class="cat-chip"><input type="radio" name="in-cat" value="洗浄消毒衛生材料" onchange="checkItemReady()">洗浄消毒衛生材料</label>
-        <label class="cat-chip"><input type="radio" name="in-cat" value="技工材料" onchange="checkItemReady()">技工材料</label>
-        <label class="cat-chip"><input type="radio" name="in-cat" value="受付販売品" onchange="checkItemReady()">受付販売品</label>
-        <label class="cat-chip"><input type="radio" name="in-cat" value="その他" onchange="checkItemReady()">その他</label>
-      </div>
+         <label style="font-size:13px; font-weight:bold;">分類（1つ選択）</label>
+    <div class="cat-grid">
+      <label class="cat-chip"><input type="radio" name="in-cat" value="治療・治療補助材料" checked onchange="checkItemReady()">治療・治療補助材料</label>
+      <label class="cat-chip"><input type="radio" name="in-cat" value="衛生士材料" onchange="checkItemReady()">衛生士材料</label>
+      <label class="cat-chip"><input type="radio" name="in-cat" value="洗浄消毒衛生材料" onchange="checkItemReady()">洗浄消毒衛生材料</label>
+      <label class="cat-chip"><input type="radio" name="in-cat" value="技工材料" onchange="checkItemReady()">技工材料</label>
+      <label class="cat-chip"><input type="radio" name="in-cat" value="受付販売品" onchange="checkItemReady()">受付販売品</label>
+      <label class="cat-chip"><input type="radio" name="in-cat" value="事務用品系" onchange="checkItemReady()">事務用品系</label>
+      <label class="cat-chip"><input type="radio" name="in-cat" value="その他" onchange="checkItemReady()">その他</label>
+    </div>
+
       <div style="display:flex; gap:10px; margin-bottom:10px;">
         <div style="flex:1.4;">
           <label style="font-size:13px; font-weight:bold;">品名（必須）</label>
