@@ -50,13 +50,14 @@
     .qty-num { font-size: 15px; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
     .qty-num.low { color: #e53e3e; }
     .chk-big { width: 20px; height: 20px; accent-color: #f39c12; cursor: pointer; }
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0 14px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0 12px; }
     .cat-chip { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px; background: #fbf4df; box-shadow: 2px 2px 5px #dfd3b4, -2px -2px 5px #ffffff; font-size: 12px; font-weight: bold; cursor: pointer; }
     .cat-chip input { width: 15px; height: 15px; accent-color: #f39c12; margin: 0; }
+    .conv-box { background: #f6ebd0; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
     .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-top: 4px; }
     .ver-text { font-size: 14px; color: #97835c; font-weight: bold; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-body { width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; background: #fbf4df; border-radius: 22px; padding: 20px 22px; box-shadow: 8px 8px 16px #b8aa88; }
+    .modal-body { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: #fbf4df; border-radius: 22px; padding: 20px 22px; box-shadow: 8px 8px 16px #b8aa88; }
     @media print {
       body { background: #fff !important; padding: 0 !important; height: auto !important; }
       #main-screen { height: auto !important; overflow: visible !important; }
@@ -89,7 +90,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.3</span>
+      <span class="ver-text">Ver.1.3.4</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -104,18 +105,16 @@
         </div>
         <div class="no-print" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <select id="filter-vendor" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
-                 <select id="filter-cat" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
-          <option value="ALL">すべての分類を表示</option>
-          <option value="治療・治療補助材料">治療・治療補助材料</option>
-          <option value="衛生士材料">衛生士材料</option>
-          <option value="洗浄消毒衛生材料">洗浄消毒衛生材料</option>
-          <option value="技工材料">技工材料</option>
-          <option value="受付販売品">受付販売品</option>
-          <option value="事務用品系">事務用品系</option>
-          <option value="その他">その他</option>
-        </select>
-
-      
+          <select id="filter-cat" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
+            <option value="ALL">すべての分類を表示</option>
+            <option value="治療・治療補助材料">治療・治療補助材料</option>
+            <option value="衛生士材料">衛生士材料</option>
+            <option value="洗浄消毒衛生材料">洗浄消毒衛生材料</option>
+            <option value="技工材料">技工材料</option>
+            <option value="受付販売品">受付販売品</option>
+            <option value="事務用品系">事務用品系</option>
+            <option value="その他">その他</option>
+          </select>
           <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
           <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
           <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
@@ -145,7 +144,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.3</span>
+      <span class="ver-text">Ver.1.3.4</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -160,42 +159,49 @@
           <button type="button" class="btn btn-primary" id="add-vendor-btn" style="white-space:nowrap;">業者追加</button>
         </div>
       </div>
-         <label style="font-size:13px; font-weight:bold;">分類（1つ選択）</label>
-    <div class="cat-grid">
-      <label class="cat-chip"><input type="radio" name="in-cat" value="治療・治療補助材料" checked onchange="checkItemReady()">治療・治療補助材料</label>
-      <label class="cat-chip"><input type="radio" name="in-cat" value="衛生士材料" onchange="checkItemReady()">衛生士材料</label>
-      <label class="cat-chip"><input type="radio" name="in-cat" value="洗浄消毒衛生材料" onchange="checkItemReady()">洗浄消毒衛生材料</label>
-      <label class="cat-chip"><input type="radio" name="in-cat" value="技工材料" onchange="checkItemReady()">技工材料</label>
-      <label class="cat-chip"><input type="radio" name="in-cat" value="受付販売品" onchange="checkItemReady()">受付販売品</label>
-      <label class="cat-chip"><input type="radio" name="in-cat" value="事務用品系" onchange="checkItemReady()">事務用品系</label>
-      <label class="cat-chip"><input type="radio" name="in-cat" value="その他" onchange="checkItemReady()">その他</label>
-    </div>
-
+      <label style="font-size:13px; font-weight:bold;">分類（1つ選択）</label>
+      <div class="cat-grid">
+        <label class="cat-chip"><input type="radio" name="in-cat" value="治療・治療補助材料" checked onchange="checkItemReady()">治療・治療補助材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="衛生士材料" onchange="checkItemReady()">衛生士材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="洗浄消毒衛生材料" onchange="checkItemReady()">洗浄消毒衛生材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="技工材料" onchange="checkItemReady()">技工材料</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="受付販売品" onchange="checkItemReady()">受付販売品</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="事務用品系" onchange="checkItemReady()">事務用品系</label>
+        <label class="cat-chip"><input type="radio" name="in-cat" value="その他" onchange="checkItemReady()">その他</label>
+      </div>
       <div style="display:flex; gap:10px; margin-bottom:10px;">
         <div style="flex:1.4;">
           <label style="font-size:13px; font-weight:bold;">品名（必須）</label>
-          <input type="text" id="in-name" oninput="checkItemReady()" placeholder="例：グローブ M" style="margin-top:4px;">
+          <input type="text" id="in-name" oninput="checkItemReady()" placeholder="例：ソフラン詰替用" style="margin-top:4px;">
         </div>
         <div style="flex:1;">
           <label style="font-size:13px; font-weight:bold;">メーカー名（任意）</label>
-          <input type="text" id="in-maker" placeholder="例：GC / 松風" style="margin-top:4px;">
+          <input type="text" id="in-maker" placeholder="例：ライオン" style="margin-top:4px;">
+        </div>
+      </div>
+      <div class="conv-box">
+        <div style="font-size:12px; font-weight:bold; color:#744210; margin-bottom:6px;">📦 注文・納品単位と、開封単位（入数）の設定</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; font-weight:bold;">
+          <span>注文・納品 1</span>
+          <select id="in-unit" onchange="syncStockUnit()" style="width:86px; padding:6px 8px; font-size:13px;">
+            <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
+          </select>
+          <span>あたり ＝</span>
+          <input type="number" id="in-pack" value="1" min="1" oninput="checkItemReady()" style="width:68px; padding:6px 8px; text-align:center; font-size:14px;">
+          <select id="in-stock-unit" style="width:86px; padding:6px 8px; font-size:13px;">
+            <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
+          </select>
+          <span>入り（開封単位）</span>
         </div>
       </div>
       <div style="display:flex; gap:10px; align-items:flex-end; margin-bottom:14px;">
         <div style="flex:1;">
-          <label style="font-size:12px; font-weight:bold;">現在数量（在庫数）</label>
+          <label style="font-size:12px; font-weight:bold;">現在の手持ち在庫数（開封単位）</label>
           <input type="number" id="in-qty" value="1" min="0" oninput="checkItemReady()" style="margin-top:4px;">
         </div>
         <div style="flex:1;">
-          <label style="font-size:12px; font-weight:bold;">注文数量（0なら注文なし）</label>
+          <label style="font-size:12px; font-weight:bold;">初回注文数量（注文・納品単位）</label>
           <input type="number" id="in-order-qty" value="0" min="0" oninput="checkItemReady()" style="margin-top:4px;">
-        </div>
-        <div style="width:88px;">
-          <label style="font-size:12px; font-weight:bold;">単位</label>
-                <select id="in-unit" style="margin-top:4px;">
-          <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
-        </select>
-
         </div>
       </div>
       <div style="display:flex; gap:10px;">
@@ -256,6 +262,11 @@
     function checkStaffReady() {
       document.getElementById("enter-btn").disabled = !document.getElementById("login-staff").value;
     }
+    function syncStockUnit() {
+      if (Number(document.getElementById("in-pack").value) === 1) {
+        document.getElementById("in-stock-unit").value = document.getElementById("in-unit").value;
+      }
+    }
     function getSelectedCat() {
       var el = document.querySelector("input[name='in-cat']:checked");
       return el ? el.value : "";
@@ -264,9 +275,10 @@
       var v = document.getElementById("in-vendor").value;
       var cat = getSelectedCat();
       var name = document.getElementById("in-name").value.trim();
+      var pk = document.getElementById("in-pack").value;
       var q1 = document.getElementById("in-qty").value;
       var q2 = document.getElementById("in-order-qty").value;
-      var ok = v && v !== "__ADD_V__" && cat !== "" && name !== "" && q1 !== "" && Number(q1) >= 0 && q2 !== "" && Number(q2) >= 0;
+      var ok = v && v !== "__ADD_V__" && cat !== "" && name !== "" && Number(pk) >= 1 && q1 !== "" && Number(q1) >= 0 && q2 !== "" && Number(q2) >= 0;
       document.getElementById("item-save").disabled = !ok;
     }
     var PALETTE = new Array(
@@ -318,7 +330,9 @@
         return;
       }
       tbody.innerHTML = filtered.map(function(it) {
-        var unitStr = it.unit || "個";
+        var orderUnit = it.unit || "個";
+        var packQty = Math.max(1, Number(it.pack_qty || 1));
+        var sUnit = it.stock_unit || orderUnit;
         var alertQty = Number(it.alert_qty || 1);
         var ordQty = Number(it.ordered_qty || 0);
         var tdQty = Number(it.today_delivery || 0);
@@ -326,23 +340,27 @@
         var opts = "";
         for (var n = 0; n <= 20; n++) opts += '<option value="' + n + '"' + (n === alertQty ? ' selected' : '') + '>' + n + '</option>';
 
+        var packBadge = (packQty > 1 || sUnit !== orderUnit)
+          ? '<span style="font-size:11px; color:#744210; background:#f3e5c0; padding:1px 6px; border-radius:6px; margin-left:4px;">1' + orderUnit + '=' + packQty + sUnit + '</span>'
+          : '';
         var statusBadge = "";
         if (ordQty > 0) {
-          statusBadge = '<span style="background:#bee3f8; color:#2b6cb0; padding:2px 6px; border-radius:6px; font-size:11px;">注文中(' + ordQty + unitStr + ')</span>';
+          statusBadge = '<span style="background:#bee3f8; color:#2b6cb0; padding:2px 6px; border-radius:6px; font-size:11px;">注文中(' + ordQty + orderUnit + ')</span>';
         } else if (isLow && !it.dismissed_alert) {
           statusBadge = '<span class="alert-box no-print">注文しますか？<button type="button" class="btn btn-neu-sm" style="background:#fc8181;color:#fff;padding:1px 6px;" onclick="openOrderModal(' + it.id + ')">はい</button><button type="button" class="btn btn-neu-sm" style="padding:1px 6px;" onclick="dismissAlert(' + it.id + ')">いいえ</button></span>';
         }
 
         var makerStr = it.maker ? it.maker.replace(/</g,"&lt;") : '-';
         var priceStr = (it.unit_price !== null && it.unit_price !== undefined) ? Number(it.unit_price).toLocaleString() + '円' : '-';
+        var tdText = tdQty > 0 ? ('+' + tdQty + orderUnit + (packQty > 1 ? ' (' + (tdQty * packQty) + sUnit + ')' : '')) : '-';
 
         return '<tr>' +
           '<td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
-          '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span> ' + statusBadge + '</div>' +
-          '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitStr + 'で注文予定</span></div></td>' +
+          '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div>' +
+          '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + sUnit + 'で注文予定</span></div></td>' +
           '<td style="font-size:12px; color:#5e523a;">' + makerStr + '</td>' +
-          '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + unitStr + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
-          '<td style="color:#2b8a3e;">' + (tdQty > 0 ? '+' + tdQty + unitStr : '-') + '</td>' +
+          '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + sUnit + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
+          '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td>' +
           '<td style="font-size:12px;">' + priceStr + '</td>' +
           '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
           '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td>' +
@@ -404,7 +422,7 @@
     function openOrderModal(id) {
       var it = items.find(function(x){ return x.id === id; }); if (!it) return;
       orderTargetId = id;
-      document.getElementById("order-target-name").innerText = "【" + it.vendor + "】" + it.item_name + "（単位：" + (it.unit || "個") + "）";
+      document.getElementById("order-target-name").innerText = "【" + it.vendor + "】" + it.item_name + "（注文単位：" + (it.unit || "個") + "）";
       document.getElementById("order-qty-input").value = "1";
       document.getElementById("order-modal").style.display = "flex";
     }
@@ -416,12 +434,17 @@
     };
     async function toggleDelivery(id, isChecked) {
       var target = items.find(function(x){ return x.id === id; });
-      var curQty = target ? Number(target.quantity || 0) : 0, addQty = target ? Number(target.today_delivery || 0) : 0, lastAdd = target ? Number(target.last_added_qty || 0) : 0;
+      var curQty = target ? Number(target.quantity || 0) : 0;
+      var addBox = target ? Number(target.today_delivery || 0) : 0;
+      var packQty = target ? Math.max(1, Number(target.pack_qty || 1)) : 1;
+      var lastAddStock = target ? Number(target.last_added_qty || 0) : 0;
       var now = new Date();
       var ts = getTodayPrefix() + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+      var addedStock = addBox * packQty;
+      var restoredBox = Math.round(lastAddStock / packQty);
       var payload = isChecked
-        ? { delivery_checked: true, confirmed_by: currentUser, confirmed_at: ts, quantity: curQty + addQty, today_delivery: 0, last_added_qty: addQty, dismissed_alert: false }
-        : { delivery_checked: false, confirmed_by: "", confirmed_at: "", quantity: Math.max(0, curQty - lastAdd), today_delivery: addQty + lastAdd, last_added_qty: 0 };
+        ? { delivery_checked: true, confirmed_by: currentUser, confirmed_at: ts, quantity: curQty + addedStock, today_delivery: 0, last_added_qty: addedStock, dismissed_alert: false }
+        : { delivery_checked: false, confirmed_by: "", confirmed_at: "", quantity: Math.max(0, curQty - lastAddStock), today_delivery: addBox + restoredBox, last_added_qty: 0 };
       await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) }); await loadAll();
     }
     async function delItem(id) { if (confirm("この品目を削除しますか？")) { await api("/inventory?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
@@ -457,9 +480,10 @@
       var cat = getSelectedCat(); if (!cat) return alert("分類を選択してください");
       var name = document.getElementById("in-name").value.trim(); if (!name) return alert("品名を入力してください");
       var maker = document.getElementById("in-maker").value.trim();
+      var packQty = Math.max(1, Number(document.getElementById("in-pack").value));
       var initQty = Number(document.getElementById("in-qty").value), orderQty = Number(document.getElementById("in-order-qty").value);
-      await api("/inventory", { method: "POST", body: JSON.stringify({ vendor: vendor, category: cat, item_name: name, maker: maker, quantity: initQty, ordered_qty: orderQty, unit: document.getElementById("in-unit").value }) });
-      document.getElementById("in-name").value = ""; document.getElementById("in-maker").value = ""; document.getElementById("in-qty").value = "1"; document.getElementById("in-order-qty").value = "0"; checkItemReady(); document.getElementById("item-modal").style.display = "none"; await loadAll();
+      await api("/inventory", { method: "POST", body: JSON.stringify({ vendor: vendor, category: cat, item_name: name, maker: maker, pack_qty: packQty, stock_unit: document.getElementById("in-stock-unit").value, quantity: initQty, ordered_qty: orderQty, unit: document.getElementById("in-unit").value }) });
+      document.getElementById("in-name").value = ""; document.getElementById("in-maker").value = ""; document.getElementById("in-pack").value = "1"; document.getElementById("in-qty").value = "1"; document.getElementById("in-order-qty").value = "0"; checkItemReady(); document.getElementById("item-modal").style.display = "none"; await loadAll();
     };
     document.getElementById("open-staff-btn").onclick = function() { document.getElementById("staff-modal").style.display = "flex"; };
     document.getElementById("staff-close").onclick = function() { document.getElementById("staff-modal").style.display = "none"; };
