@@ -70,7 +70,8 @@
 </head>
 <body>
   <div class="screen" id="login-screen">
-    <div style="display:flex; justify-content:flex-end;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <button type="button" class="btn" onclick="location.href='../repair-App/'" style="font-size:15px; padding:10px 18px; border-radius:14px; background:#fed7d7; color:#c53030;">🔧 器具修理依頼システムへ ➡</button>
       <button type="button" class="btn" id="open-staff-btn" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
     </div>
     <div class="login-center">
@@ -90,7 +91,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.4</span>
+      <span class="ver-text">Ver.1.3.5</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -144,7 +145,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.3.4</span>
+      <span class="ver-text">Ver.1.3.5</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -333,8 +334,7 @@
         var orderUnit = it.unit || "個";
         var packQty = Math.max(1, Number(it.pack_qty || 1));
         var sUnit = it.stock_unit || orderUnit;
-           var alertQty = (it.alert_qty !== null && it.alert_qty !== undefined) ? Number(it.alert_qty) : 1;
-
+        var alertQty = (it.alert_qty !== null && it.alert_qty !== undefined) ? Number(it.alert_qty) : 1;
         var ordQty = Number(it.ordered_qty || 0);
         var tdQty = Number(it.today_delivery || 0);
         var isLow = it.quantity <= alertQty;
