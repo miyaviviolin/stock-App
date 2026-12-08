@@ -1,3 +1,4 @@
+<!-- ここから s-1 -->
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -35,8 +36,12 @@
     .btn-primary:disabled, .btn-red:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
     .btn-locked { background: #cbd5e0 !important; color: #718096 !important; cursor: not-allowed !important; box-shadow: none !important; }
     .btn-neu-sm { padding: 4px 9px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
-    select, input[type="text"], input[type="number"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #fbf4df; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; font-size: 15px; color: #4a4231; }
+    select, input[type="text"], input[type="password"], input[type="number"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #fbf4df; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; font-size: 15px; color: #4a4231; }
     .rep-theme select, .rep-theme input[type="text"], .rep-theme input[type="date"] { background: #f8ecec; box-shadow: inset 3px 3px 6px #dcc8c8, inset -3px -3px 6px #ffffff; color: #4a3535; font-size: 14px; }
+    .auth-overlay { position: fixed; inset: 0; background: rgba(74, 66, 49, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .auth-box { width: 100%; max-width: 380px; background: #fbf4df; border-radius: 22px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.3); text-align: center; }
+
+        /* ここから s-2 */
     .login-center { max-width: 720px; width: 100%; margin: 0 auto; text-align: center; }
     .login-title { font-size: 32px; color: #b7791f; margin: 0 0 8px; line-height: 1.25; }
     .clock { font-size: 18px; font-weight: bold; color: #744210; max-width: 420px; margin: 0 auto 10px; padding: 8px; border-radius: 14px; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; }
@@ -106,11 +111,16 @@
     }
   </style>
 </head>
+
+  <!-- ここから s-3 -->
 <body>
   <div class="screen" id="login-screen">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <button type="button" class="btn" onclick="switchMode('repair')" style="font-size:15px; padding:10px 18px; border-radius:14px; background:#fed7d7; color:#c53030;">🔧 器具修理依頼システムへ ➡</button>
-      <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:13px; padding:10px 14px; border-radius:14px;">🔑 再認証</button>
+        <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
+      </div>
     </div>
     <div class="login-center">
       <h1 class="login-title">🦷 ふくい歯科クリニック<br>在庫管理システム</h1>
@@ -129,7 +139,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.0</span>
+      <span class="ver-text">Ver.1.4.1</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -138,7 +148,10 @@
   <div class="screen rep-box" id="rep-login-screen" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <button type="button" class="btn" onclick="switchMode('stock')" style="font-size:15px; padding:10px 18px; border-radius:14px; background:#fefcbf; color:#b7791f;">🦷 在庫管理システムへ ➡</button>
-      <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:13px; padding:10px 14px; border-radius:14px;">🔑 再認証</button>
+        <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
+      </div>
     </div>
     <div class="login-center">
       <h1 class="login-title" style="color:#c53030;">🦷 ふくい歯科クリニック<br>器具修理依頼管理システム</h1>
@@ -157,11 +170,13 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.0</span>
+      <span class="ver-text">Ver.1.4.1</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
+
+    <!-- ここから s-4 -->
   <div class="screen" id="main-screen" style="display:none;">
     <div class="main-body">
       <div class="top-bar">
@@ -210,7 +225,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.0</span>
+      <span class="ver-text">Ver.1.4.1</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -236,10 +251,12 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.0</span>
+      <span class="ver-text">Ver.1.4.1</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
+
+    <!-- ここから s-5 -->
   <div class="modal" id="item-modal">
     <div class="modal-body">
       <h3 style="margin:0 0 12px; text-align:center; color:#b7791f;">新規品目の登録</h3>
@@ -322,6 +339,8 @@
       </div>
     </div>
   </div>
+
+    <!-- ここから s-6 -->
   <div class="modal" id="consult-modal">
     <div class="modal-body">
       <h3 style="margin:0 0 14px; text-align:center; color:#c53030;">💬 業者への相談・連絡登録</h3>
@@ -379,10 +398,45 @@
       <button type="button" class="btn" id="staff-close" style="width:100%;">閉じる</button>
     </div>
   </div>
+
+  <div class="auth-overlay" id="clinic-auth-modal">
+    <div class="auth-box">
+      <h3 style="margin:0 0 8px; color:#b7791f;">🔒 クリニック専用認証</h3>
+      <p style="font-size:12px; color:#4a4231; margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>
+      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
+      <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
+    </div>
+  </div>
+
+    <!-- ここから s-7 -->
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
     var appMode = "stock", currentUser = "", staffs = new Array(), items = new Array(), vendors = new Array(), repairs = new Array(), orderTargetId = null;
+
+    function getClinicPass() {
+      return localStorage.getItem("fdc_clinic_pass") || "";
+    }
+    function saveClinicPass() {
+      var v = document.getElementById("clinic-pass-input").value.trim();
+      if (!v) return;
+      localStorage.setItem("fdc_clinic_pass", v);
+      document.getElementById("clinic-auth-modal").style.display = "none";
+      loadAll();
+    }
+    function openClinicReauth() {
+      document.getElementById("clinic-pass-input").value = "";
+      document.getElementById("clinic-auth-modal").style.display = "flex";
+      setTimeout(function(){ document.getElementById("clinic-pass-input").focus(); }, 50);
+    }
+    function checkClinicAuth() {
+      if (!getClinicPass()) {
+        document.getElementById("clinic-auth-modal").style.display = "flex";
+        return false;
+      }
+      return true;
+    }
+    checkClinicAuth();
 
     function switchMode(mode) {
       appMode = mode;
@@ -421,31 +475,48 @@
     }
     updateClock(); setInterval(updateClock, 1000);
     function api(path, opt) {
-      opt = opt || {}; var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+      opt = opt || {}; var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "x-clinic-pass": getClinicPass() };
       if (opt.headers) { for (var k in opt.headers) h[k] = opt.headers[k]; } opt.headers = h; return fetch(SB_URL + path, opt);
     }
+
+        // ここから s-8a
     function renderTable() {
-      var fv = document.getElementById("filter-vendor").value, fc = document.getElementById("filter-cat").value, q = document.getElementById("item-search").value.trim().toLowerCase();
+      var fv = document.getElementById("filter-vendor").value;
+      var fc = document.getElementById("filter-cat").value;
+      var q = document.getElementById("item-search").value.trim().toLowerCase();
       var filtered = items.filter(function(it){
         if (fv !== "ALL" && it.vendor !== fv) return false;
         if (fc !== "ALL" && (it.category || "その他") !== fc) return false;
         if (!q) return true;
-        return (it.item_name && it.item_name.toLowerCase().indexOf(q) !== -1) || (it.maker && it.maker.toLowerCase().indexOf(q) !== -1);
+        var nm = (it.item_name || "").toLowerCase();
+        var mk = (it.maker || "").toLowerCase();
+        return nm.indexOf(q) !== -1 || mk.indexOf(q) !== -1;
       });
       var tbody = document.getElementById("item-tbody");
-      if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="10" style="border-radius:10px; color:#8c7b58; padding:18px;">該当する品目はありません</td></tr>'; return; }
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="border-radius:10px; color:#8c7b58; padding:18px;">該当する品目はありません</td></tr>';
+        return;
+      }
       tbody.innerHTML = filtered.map(function(it) {
-        var orderUnit = it.unit || "個", packQty = Math.max(1, Number(it.pack_qty || 1)), sUnit = it.stock_unit || orderUnit;
+        var orderUnit = it.unit || "個", packQty = Math.max(1, Number(it.pack_qty || 1));
+        var sUnit = it.stock_unit || orderUnit;
         var alertQty = (it.alert_qty !== null && it.alert_qty !== undefined) ? Number(it.alert_qty) : 1;
-        var ordQty = Number(it.ordered_qty || 0), tdQty = Number(it.today_delivery || 0), isLow = it.quantity <= alertQty, opts = "";
-        for (var n = 0; n <= 20; n++) opts += '<option value="' + n + '"' + (n === alertQty ? ' selected' : '') + '>' + n + '</option>';
-        var packBadge = (packQty > 1 || sUnit !== orderUnit) ? '<span style="font-size:11px; color:#744210; background:#f3e5c0; padding:1px 6px; border-radius:6px; margin-left:4px;">1' + orderUnit + '=' + packQty + sUnit + '</span>' : '';
-        var statusBadge = ordQty > 0 ? '<span style="background:#bee3f8; color:#2b6cb0; padding:2px 6px; border-radius:6px; font-size:11px;">注文中(' + ordQty + orderUnit + ')</span>'
+        var ordQty = Number(it.ordered_qty || 0), tdQty = Number(it.today_delivery || 0);
+        var isLow = it.quantity <= alertQty, opts = "";
+        for (var n = 0; n <= 20; n++) {
+          opts += '<option value="' + n + '"' + (n === alertQty ? ' selected' : '') + '>' + n + '</option>';
+        }
+        var packBadge = (packQty > 1 || sUnit !== orderUnit)
+          ? '<span style="font-size:11px; color:#744210; background:#f3e5c0; padding:1px 6px; border-radius:6px; margin-left:4px;">1' + orderUnit + '=' + packQty + sUnit + '</span>' : '';
+        var statusBadge = ordQty > 0
+          ? '<span style="background:#bee3f8; color:#2b6cb0; padding:2px 6px; border-radius:6px; font-size:11px;">注文中(' + ordQty + orderUnit + ')</span>'
           : (isLow && !it.dismissed_alert ? '<span class="alert-box no-print">注文しますか？<button type="button" class="btn btn-neu-sm" style="background:#fc8181;color:#fff;padding:1px 6px;" onclick="openOrderModal(' + it.id + ')">はい</button><button type="button" class="btn btn-neu-sm" style="padding:1px 6px;" onclick="dismissAlert(' + it.id + ')">いいえ</button></span>' : '');
-        var makerStr = it.maker ? it.maker.replace(/</g,"&lt;") : '-', priceStr = (it.unit_price !== null && it.unit_price !== undefined) ? Number(it.unit_price).toLocaleString() + '円' : '-';
+        var makerStr = it.maker ? it.maker.replace(/</g,"&lt;") : '-';
+        var priceStr = (it.unit_price !== null && it.unit_price !== undefined) ? Number(it.unit_price).toLocaleString() + '円' : '-';
         var tdText = tdQty > 0 ? ('+' + tdQty + orderUnit + (packQty > 1 ? ' (' + (tdQty * packQty) + sUnit + ')' : '')) : '-';
         return '<tr><td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
-          '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div><span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + sUnit + 'で注文予定</span></div></td>' +
+          '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div>' +
+          '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + sUnit + 'で注文予定</span></div></td>' +
           '<td style="font-size:12px; color:#5e523a;">' + makerStr + '</td>' +
           '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + sUnit + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td><td style="font-size:12px;">' + priceStr + '</td>' +
@@ -454,8 +525,12 @@
           '<td class="no-print"><button type="button" class="btn btn-neu-sm" onclick="delItem(' + it.id + ')">削除</button></td></tr>';
       }).join("");
     }
+
+        // ここから s-8b
     function renderRepList() {
-      var fv = document.getElementById("rep-filter-vendor").value, fs = document.getElementById("rep-filter-status").value, q = document.getElementById("rep-search").value.trim().toLowerCase();
+      var fv = document.getElementById("rep-filter-vendor").value;
+      var fs = document.getElementById("rep-filter-status").value;
+      var q = document.getElementById("rep-search").value.trim().toLowerCase();
       var filtered = repairs.filter(function(r){
         if (fv !== "ALL" && r.vendor !== fv) return false;
         if (fs === "OPEN" && r.is_returned) return false;
@@ -464,14 +539,24 @@
         return (r.item_name + " " + r.maker + " " + r.serial_no + " " + r.loaner_no + " " + r.symptom).toLowerCase().indexOf(q) !== -1;
       });
       var box = document.getElementById("rep-list");
-      if (filtered.length === 0) { box.innerHTML = '<div style="text-align:center; color:#8c6b6b; padding:24px; font-weight:bold;">該当する修理依頼はありません</div>'; return; }
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="text-align:center; color:#8c6b6b; padding:24px; font-weight:bold;">該当する修理依頼はありません</div>';
+        return;
+      }
       box.innerHTML = filtered.map(function(r){
-        var badge = r.is_returned ? '<span style="background:#c6f6d5; color:#22543d; padding:3px 9px; border-radius:8px; font-size:12px;">✔ 返却・完了済</span>' : '<span style="background:#fed7d7; color:#c53030; padding:3px 9px; border-radius:8px; font-size:12px;">🔧 修理中（依頼中）</span>';
-        var vBadge = (!r.is_returned && r.vendor_status === "in_progress") ? '<span style="background:#feebc8; color:#c05621; border:1px solid #f6ad55; padding:3px 9px; border-radius:8px; font-size:12px;">🚚 業者対応中</span>'
-          : ((!r.is_returned && r.vendor_status === "completed") ? '<span style="background:#c6f6d5; color:#22543d; border:1px solid #48bb78; padding:3px 10px; border-radius:8px; font-size:12px; font-weight:bold;">✨ 修理完了して届いてます！</span>' : '');
+        var badge = r.is_returned
+          ? '<span style="background:#c6f6d5; color:#22543d; padding:3px 9px; border-radius:8px; font-size:12px;">✔ 返却・完了済</span>'
+          : '<span style="background:#fed7d7; color:#c53030; padding:3px 9px; border-radius:8px; font-size:12px;">🔧 修理中（依頼中）</span>';
+        var vBadge = (!r.is_returned && r.vendor_status === "in_progress")
+          ? '<span style="background:#feebc8; color:#c05621; border:1px solid #f6ad55; padding:3px 9px; border-radius:8px; font-size:12px;">🚚 業者対応中</span>'
+          : ((!r.is_returned && r.vendor_status === "completed")
+            ? '<span style="background:#c6f6d5; color:#22543d; border:1px solid #48bb78; padding:3px 10px; border-radius:8px; font-size:12px; font-weight:bold;">✨ 修理完了して届いてます！</span>' : '');
         var canReturn = (r.vendor_status === "completed");
-        var actionBtns = r.is_returned ? '<button type="button" class="btn btn-neu-sm" onclick="openPrintSlip(' + r.id + ')">🖨 伝票印刷</button><button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>'
-          : (canReturn ? '<button type="button" class="btn btn-red" style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>' : '<button type="button" class="btn btn-locked" disabled style="padding:5px 11px; font-size:12px;">✔ 返却完了にする</button>');
+        var actionBtns = r.is_returned
+          ? '<button type="button" class="btn btn-neu-sm" onclick="openPrintSlip(' + r.id + ')">🖨 伝票印刷</button><button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>'
+          : (canReturn
+            ? '<button type="button" class="btn btn-red" style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>'
+            : '<button type="button" class="btn btn-locked" disabled style="padding:5px 11px; font-size:12px;">✔ 返却完了にする</button>');
         var lotHtml = r.serial_no ? '<span class="lot-pill">Lot No. ' + r.serial_no.replace(/</g,"&lt;") + '</span>' : '';
         return '<div class="rep-card' + (r.is_returned ? ' done' : '') + '"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
           '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' + badge + vBadge + '<span style="font-size:13px; font-weight:bold; color:#742a2a;">依頼日：' + r.deposit_date.replace(/-/g,"/") + '</span>' +
@@ -482,6 +567,8 @@
           '<div class="rep-sub-right"><span>見積り：<strong>' + (r.estimate_req || '要') + '</strong></span><span>貸出No.：<strong>' + (r.loaner_no ? r.loaner_no.replace(/</g,"&lt;") : 'なし') + '</strong></span><span>付属品：<strong>' + (r.accessories ? r.accessories.replace(/</g,"&lt;") : 'なし') + '</strong></span><span>送り先：<strong>' + (r.destination ? r.destination.replace(/</g,"&lt;") + ' 御中' : '-') + '</strong></span></div></div></div>';
       }).join("");
     }
+
+        // ここから s-8c
     function openPrintSlip(id) {
       var r = repairs.find(function(x){ return x.id === id; }); if (!r) return;
       var now = new Date(), todayStr = now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日";
@@ -505,6 +592,8 @@
         '</div>';
       document.getElementById("print-modal").style.display = "flex";
     }
+
+        // ここから s-9a
     async function loadAll() {
       try {
         var r0 = await api("/vendors?select=*&order=name.asc");
@@ -547,6 +636,8 @@
       } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
     }
     loadAll(); setInterval(loadAll, 5000);
+
+        // ここから s-9b
     async function openOne(id, curQty) {
       if (curQty <= 0) return alert("すでに在庫は0です");
       await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ quantity: curQty - 1, dismissed_alert: false }) });
@@ -588,6 +679,8 @@
       await loadAll(); if (nextState) openPrintSlip(id);
     }
     async function delRep(id) { if (confirm("この修理依頼記録を削除しますか？")) { await api("/repairs?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
+
+        // ここから s-9c
     document.getElementById("print-btn").onclick = function() { document.body.classList.add("printing-stock"); window.print(); document.body.classList.remove("printing-stock"); };
     document.getElementById("exec-print-btn").onclick = function() { document.body.classList.add("printing-slip"); window.print(); document.body.classList.remove("printing-slip"); document.getElementById("print-modal").style.display = "none"; };
     document.getElementById("open-consult-btn").onclick = function() { document.getElementById("consult-modal").style.display = "flex"; };
