@@ -84,7 +84,8 @@
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
     .modal-body { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #fbf4df; border-radius: 22px; padding: 20px; box-shadow: 8px 8px 16px #b8aa88; }
     .rep-theme .modal-body { background: #f8ecec; box-shadow: 8px 8px 16px #b89e9e; }
-    .slip-sheet { background: #fff; color: #111; border: 2px solid #222; padding: 22px 24px; border-radius: 6px; margin-bottom: 14px; }
+
+        .slip-sheet { background: #fff; color: #111; border: 2px solid #222; padding: 22px 24px; border-radius: 6px; margin-bottom: 14px; }
     .slip-tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
     .slip-tbl th, .slip-tbl td { border: 1px solid #333; padding: 8px 10px; text-align: left; }
     .slip-tbl th { background: #f4f4f4; width: 24%; font-weight: bold; }
@@ -92,14 +93,27 @@
     .stamp-cell { width: 74px; border: 1px solid #333; text-align: center; font-size: 11px; }
     .stamp-cell div:first-child { background: #f4f4f4; border-bottom: 1px solid #333; padding: 3px; font-weight: bold; }
     .stamp-cell div:last-child { height: 52px; }
+    .print-only-meta { display: none; }
     @page { size: A5 portrait; margin: 8mm; }
     @media print {
-      body { background: #fff !important; padding: 0 !important; margin: 0 !important; height: auto !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; height: auto !important; display: block !important; }
       #login-screen, #rep-login-screen, #main-screen, #rep-main-screen, #item-modal, #consult-modal, #order-modal, #staff-modal, #rep-modal, .no-print { display: none !important; }
-      body.printing-stock #main-screen { display: block !important; height: auto !important; overflow: visible !important; }
-      body.printing-stock .table-wrap { overflow: visible !important; }
-      body.printing-stock .screen { box-shadow: none !important; background: #fff !important; padding: 0 !important; }
-      body.printing-stock td { box-shadow: none !important; border-bottom: 1px solid #ccc !important; background: #fff !important; }
+      body.printing-stock #main-screen { display: block !important; width: 100% !important; max-width: 100% !important; height: auto !important; overflow: visible !important; }
+      body.printing-stock .main-body { display: block !important; }
+      body.printing-stock .top-bar { border-bottom: 2px solid #111 !important; margin-bottom: 6px !important; padding-bottom: 5px !important; }
+      body.printing-stock .top-bar strong { font-size: 20px !important; color: #111 !important; }
+      body.printing-stock .print-only-meta { display: inline-block !important; font-size: 13px !important; font-weight: bold !important; color: #111 !important; margin-left: 8px !important; }
+      body.printing-stock .table-wrap { overflow: visible !important; padding-right: 0 !important; }
+      body.printing-stock .screen { box-shadow: none !important; background: #fff !important; padding: 0 !important; border-radius: 0 !important; }
+      body.printing-stock table { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; border-spacing: 0 !important; }
+      body.printing-stock th { position: static !important; background: #e2e8f0 !important; color: #111 !important; font-size: 12.5px !important; padding: 7px 4px !important; border: 1.5px solid #333 !important; box-shadow: none !important; white-space: nowrap !important; }
+      body.printing-stock td { box-shadow: none !important; border: 1px solid #555 !important; background: #fff !important; font-size: 14px !important; padding: 7px 5px !important; height: auto !important; border-radius: 0 !important; color: #111 !important; }
+      body.printing-stock .vendor-tag { font-size: 12.5px !important; padding: 2px 6px !important; font-weight: 900 !important; min-width: 0 !important; }
+      body.printing-stock .qty-cell { justify-content: center !important; padding: 0 !important; gap: 0 !important; }
+      body.printing-stock .qty-num { font-size: 16px !important; font-weight: 900 !important; text-align: center !important; }
+      body.printing-stock .chk-big { width: 20px !important; height: 20px !important; }
+      body.printing-stock .footer-bar { margin-top: 6px !important; }
       body.printing-slip #print-modal { position: static !important; background: #fff !important; display: block !important; padding: 0 !important; }
       body.printing-slip #print-modal .modal-body { max-width: 100% !important; max-height: none !important; box-shadow: none !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
       .slip-sheet { border: 2px solid #000 !important; margin: 0 !important; padding: 12px 14px !important; }
@@ -111,6 +125,7 @@
     }
   </style>
 </head>
+
 
   <!-- ここから s-3 -->
 <body>
@@ -139,7 +154,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.1</span>
+      <span class="ver-text">Ver.1.4.2</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -170,19 +185,21 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.1</span>
+      <span class="ver-text">Ver.1.4.2</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
 
+
     <!-- ここから s-4 -->
   <div class="screen" id="main-screen" style="display:none;">
     <div class="main-body">
       <div class="top-bar">
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <strong style="font-size:19px; color:#b7791f;">🦷 在庫管理一覧</strong>
           <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;"></span>
+          <span id="print-filter-meta" class="print-only-meta"></span>
         </div>
         <div class="no-print" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <select id="filter-vendor" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
@@ -216,7 +233,7 @@
               <th style="width:8%;">単価</th>
               <th style="width:7%;">納品確認</th>
               <th style="width:8%;">確認者</th>
-              <th style="width:6%;">確認日時</th>
+              <th class="no-print" style="width:6%;">確認日時</th>
               <th class="no-print" style="width:5%;">操作</th>
             </tr>
           </thead>
@@ -225,12 +242,12 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.1</span>
+      <span class="ver-text">Ver.1.4.2</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
 
-  <div class="screen rep-box" id="rep-main-screen" style="display:none;">
+    <div class="screen rep-box" id="rep-main-screen" style="display:none;">
     <div class="main-body">
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px;">
@@ -251,10 +268,11 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.1</span>
+      <span class="ver-text">Ver.1.4.2</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
+
 
     <!-- ここから s-5 -->
   <div class="modal" id="item-modal">
@@ -521,10 +539,11 @@
           '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + sUnit + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td><td style="font-size:12px;">' + priceStr + '</td>' +
           '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
-          '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td><td style="font-size:11px; color:#5a7180;">' + (it.confirmed_at || '-') + '</td>' +
+          '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td><td class="no-print" style="font-size:11px; color:#5a7180;">' + (it.confirmed_at || '-') + '</td>' +
           '<td class="no-print"><button type="button" class="btn btn-neu-sm" onclick="delItem(' + it.id + ')">削除</button></td></tr>';
       }).join("");
     }
+
 
         // ここから s-8b
     function renderRepList() {
@@ -681,7 +700,25 @@
     async function delRep(id) { if (confirm("この修理依頼記録を削除しますか？")) { await api("/repairs?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
 
         // ここから s-9c
-    document.getElementById("print-btn").onclick = function() { document.body.classList.add("printing-stock"); window.print(); document.body.classList.remove("printing-stock"); };
+    document.getElementById("print-btn").onclick = function() {
+      var fv = document.getElementById("filter-vendor").value;
+      var fc = document.getElementById("filter-cat").value;
+      var vLabel = (fv === "ALL") ? "全注文先" : fv;
+      var cLabel = (fc === "ALL") ? "全分類" : fc;
+      var metaEl = document.getElementById("print-filter-meta");
+      if (metaEl) metaEl.innerText = "【対象：" + vLabel + " ／ " + cLabel + "】";
+      var st = document.getElementById("dynamic-page-style");
+      if (!st) {
+        st = document.createElement("style");
+        st.id = "dynamic-page-style";
+        document.head.appendChild(st);
+      }
+      st.innerHTML = "@page { size: A4 portrait; margin: 5mm; }";
+      document.body.classList.add("printing-stock");
+      window.print();
+      document.body.classList.remove("printing-stock");
+      st.innerHTML = "";
+    };
     document.getElementById("exec-print-btn").onclick = function() { document.body.classList.add("printing-slip"); window.print(); document.body.classList.remove("printing-slip"); document.getElementById("print-modal").style.display = "none"; };
     document.getElementById("open-consult-btn").onclick = function() { document.getElementById("consult-modal").style.display = "flex"; };
     document.getElementById("c-close").onclick = function() { document.getElementById("consult-modal").style.display = "none"; };
