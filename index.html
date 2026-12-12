@@ -6,19 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>在庫・修理管理システム</title>
   <link rel="apple-touch-icon" id="app-icon">
+  <link rel="icon" type="image/png" id="tab-icon">
   <script>
-    setTimeout(function(){
+    (function(){
       var c = document.createElement("canvas"); c.width = c.height = 512;
       var x = c.getContext("2d");
       var g = x.createLinearGradient(0, 0, 512, 512);
       g.addColorStop(0, "#f6d365"); g.addColorStop(1, "#f39c12");
       x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-      x.fillStyle = "#ffffff"; x.font = "900 185px sans-serif";
+      x.fillStyle = "#ffffff"; x.font = "900 210px sans-serif";
       x.textAlign = "center"; x.textBaseline = "middle";
-      x.shadowColor = "rgba(140,80,0,0.35)"; x.shadowBlur = 18; x.shadowOffsetY = 8;
+      x.shadowColor = "rgba(140,80,0,0.4)"; x.shadowBlur = 16; x.shadowOffsetY = 6;
       x.fillText("291", 256, 268);
-      document.getElementById("app-icon").href = c.toDataURL("image/png");
-    }, 500);
+      var url = c.toDataURL("image/png");
+      document.getElementById("app-icon").href = url;
+      document.getElementById("tab-icon").href = url;
+    })();
   </script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
@@ -41,6 +44,9 @@
     .auth-overlay { position: fixed; inset: 0; background: rgba(74, 66, 49, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
     .auth-box { width: 100%; max-width: 380px; background: #fbf4df; border-radius: 22px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.3); text-align: center; }
 
+
+
+    
         /* ここから s-2 */
     .login-center { max-width: 720px; width: 100%; margin: 0 auto; text-align: center; }
     .login-title { font-size: 32px; color: #b7791f; margin: 0 0 8px; line-height: 1.25; }
@@ -154,7 +160,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.2</span>
+      <span class="ver-text">Ver.1.5.2</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -185,11 +191,13 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.2</span>
+      <span class="ver-text">Ver.1.5.2</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
+
+
 
 
     <!-- ここから s-4 -->
@@ -242,7 +250,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.2</span>
+      <span class="ver-text">Ver.1.5.2</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -268,10 +276,12 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.4.2</span>
+      <span class="ver-text">Ver.1.5.2</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
+
+
 
 
     <!-- ここから s-5 -->
