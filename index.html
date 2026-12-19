@@ -906,61 +906,6 @@
     
 
 
-        // ここから s-9b
-    async function openOne(id, curQty) {
-      if (curQty <= 0) return alert("すでに在庫は0です");
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ quantity: curQty - 1, dismissed_alert: false }) });
-      await loadAll();
-    }
-    async function changeAlertQty(id, val) {
-      var it = items.find(function(x){ return x.id === id; });
-      var packQty = it ? Math.max(1, Number(it.pack_qty || 1)) : 1;
-      var uEl = document.getElementById("alert-unit-" + id);
-      var mode = uEl ? uEl.value : (it ? getAlertMode(it) : "STOCK");
-      localStorage.setItem("fdc_alert_unit_" + id, mode);
-      var realQty = (mode === "ORDER") ? (Number(val) * packQty) : Number(val);
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ alert_qty: realQty, dismissed_alert: false }) });
-      await loadAll();
-    }
-    async function changeAlertUnit(id, mode) {
-      localStorage.setItem("fdc_alert_unit_" + id, mode);
-      var nEl = document.getElementById("alert-num-" + id);
-      var numVal = nEl ? Number(nEl.value) : 1;
-      await changeAlertQty(id, numVal);
-    }
-    async function dismissAlert(id) {
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ dismissed_alert: true }) });
-      await loadAll();
-    }
-    function openOrderModal(id) {
-      var it = items.find(function(x){ return x.id === id; }); if (!it) return; orderTargetId = id;
-      document.getElementById("order-target-name").innerText = "【" + it.vendor + "】" + it.item_name + "（注文単位：" + (it.unit || "個") + "）";
-      document.getElementById("order-qty-input").value = "1"; document.getElementById("order-modal").style.display = "flex";
-    }
-    document.getElementById("order-cancel").onclick = function() { document.getElementById("order-modal").style.display = "none"; };
-    document.getElementById("order-submit").onclick = async function() {
-      var q = Number(document.getElementById("order-qty-input").value); if (q <= 0) return alert("1以上の数量を入力してください");
-      await api("/inventory?id=eq." + orderTargetId, { method: "PATCH", body: JSON.stringify({ ordered_qty: q, dismissed_alert: false }) });
-      document.getElementById("order-modal").style.display = "none"; await loadAll();
-    };
-    async function toggleDelivery(id, isChecked) {
-      var target = items.find(function(x){ return x.id === id; });
-      var curQty = target ? Number(target.quantity || 0) : 0, addBox = target ? Number(target.today_delivery || 0) : 0;
-      var packQty = target ? Math.max(1, Number(target.pack_qty || 1)) : 1, lastAddStock = target ? Number(target.last_added_qty || 0) : 0;
-      var now = new Date(), ts = getTodayPrefix() + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
-      var addedStock = addBox * packQty, restoredBox = Math.round(lastAddStock / packQty);
-      var payload = isChecked
-        ? { delivery_checked: true, confirmed_by: currentUser, confirmed_at: ts, quantity: curQty + addedStock, today_delivery: 0, last_added_qty: addedStock, dismissed_alert: false }
-        : { delivery_checked: false, confirmed_by: "", confirmed_at: "", quantity: Math.max(0, curQty - lastAddStock), today_delivery: addBox + restoredBox, last_added_qty: 0 };
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) }); await loadAll();
-    }
-    async function delItem(id) { if (confirm("この品目を削除しますか？")) { await api("/inventory?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
-    async function toggleReturn(id, nextState) {
-      await api("/repairs?id=eq." + id, { method: "PATCH", body: JSON.stringify({ is_returned: nextState }) });
-      await loadAll(); if (nextState) openPrintSlip(id);
-    }
-    async function delRep(id) { if (confirm("この修理依頼記録を削除しますか？")) { await api("/repairs?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
-
 
 
     
