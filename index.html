@@ -166,7 +166,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.6</span>
+      <span class="ver-text">Ver.1.5.7</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -197,7 +197,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.6</span>
+      <span class="ver-text">Ver.1.5.7</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -243,12 +243,12 @@
           <thead>
             <tr>
               <th style="width:9%;">注文先<button type="button" id="th-edit-vendor" class="btn btn-th-edit no-print" onclick="startEditPickMode('vendor')">変更</button></th>
-              <th style="width:27%; text-align:left; padding-left:10px;">品名 / 発注点<button type="button" id="th-edit-name" class="btn btn-th-edit no-print" onclick="startEditPickMode('name')">変更</button></th>
-              <th style="width:10%;">メーカー名<button type="button" id="th-edit-maker" class="btn btn-th-edit no-print" onclick="startEditPickMode('maker')">変更</button></th>
-              <th class="bold-sep" style="width:13%;">現在数量<button type="button" id="th-edit-qty" class="btn btn-th-edit no-print" onclick="startEditPickMode('qty')">変更</button></th>
+              <th style="width:26%; text-align:left; padding-left:10px;">品名 / 発注点<button type="button" id="th-edit-name" class="btn btn-th-edit no-print" onclick="startEditPickMode('name')">変更</button></th>
+              <th style="width:9%;">メーカー名<button type="button" id="th-edit-maker" class="btn btn-th-edit no-print" onclick="startEditPickMode('maker')">変更</button></th>
+              <th class="bold-sep" style="width:16%;">現在数量<button type="button" id="th-edit-qty" class="btn btn-th-edit no-print" onclick="startEditPickMode('qty')">変更</button></th>
               <th style="width:8%;">本日納品数</th>
               <th style="width:7%;">単価</th>
-              <th style="width:7%;">納品確認</th>
+              <th style="width:6%;">納品確認</th>
               <th style="width:8%;">確認者</th>
               <th class="no-print" style="width:6%;">確認日時</th>
               <th class="no-print" style="width:5%;">操作</th>
@@ -259,7 +259,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.6</span>
+      <span class="ver-text">Ver.1.5.7</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -285,10 +285,11 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.6</span>
+      <span class="ver-text">Ver.1.5.7</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
+
 
 
 
@@ -668,11 +669,14 @@
         var priceStr = (it.unit_price !== null && it.unit_price !== undefined) ? Number(it.unit_price).toLocaleString() + '円' : '-';
         var tdText = tdQty > 0 ? ('+' + tdQty + orderUnit + (packQty > 1 ? ' (' + (tdQty * packQty) + sUnit + ')' : '')) : '-';
         var rowAttrs = isPicking ? (' class="edit-pick-row" onclick="onPickItemForEdit(' + it.id + ')"') : '';
+        var orderBtnHtml = ordQty > 0
+          ? '<button type="button" class="btn btn-neu-sm btn-locked no-print" disabled style="padding:3px 7px; font-size:11px;">注文中</button>'
+          : '<button type="button" class="btn btn-neu-sm no-print" style="background:#feebc8; color:#9c4221; padding:3px 8px; font-size:11px;" onclick="openOrderModal(' + it.id + ')">注文</button>';
         return '<tr' + rowAttrs + '><td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
           '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div>' +
           '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select id="alert-num-' + it.id + '" class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitSelHtml + 'で注文予定</span></div></td>' +
           '<td style="font-size:12px; color:#5e523a;">' + makerStr + '</td>' +
-          '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + '<span style="font-size:13px; margin-left:1px;">' + sUnit + '</span></span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
+          '<td class="bold-sep"><div class="qty-cell">' + orderBtnHtml + '<span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + '<span style="font-size:13px; margin-left:1px;">' + sUnit + '</span></span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td><td style="font-size:12px;">' + priceStr + '</td>' +
           '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
           '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td><td class="no-print" style="font-size:11px; color:#5a7180;">' + (it.confirmed_at || '-') + '</td>' +
