@@ -742,6 +742,51 @@
     }
 
 
+        // ここから s-9a
+    async function loadAll() {
+      try {
+        var r0 = await api("/vendors?select=*&order=name.asc");
+        if (r0.ok) {
+          vendors = await r0.json();
+          var vOpts = vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("");
+          var fv = document.getElementById("filter-vendor"), oldFv = fv.value; fv.innerHTML = '<option value="ALL">すべての注文先を表示</option>' + vOpts; if (vendors.some(function(v){ return v.name === oldFv; })) fv.value = oldFv;
+          var rfv = document.getElementById("rep-filter-vendor"), oldRfv = rfv.value; rfv.innerHTML = '<option value="ALL">すべての業者を表示</option>' + vOpts; if (vendors.some(function(v){ return v.name === oldRfv; })) rfv.value = oldRfv;
+          var iv = document.getElementById("in-vendor"), oldIv = iv.value; iv.innerHTML = vOpts + '<option value="__ADD_V__">＋ 新しい業者を追加</option>'; if (vendors.some(function(v){ return v.name === oldIv; })) iv.value = oldIv;
+          var cv = document.getElementById("c-vendor"), oldCv = cv.value; cv.innerHTML = vOpts; if (vendors.some(function(v){ return v.name === oldCv; })) cv.value = oldCv;
+          var rv = document.getElementById("r-vendor"), oldRv = rv.value; rv.innerHTML = vOpts; if (vendors.some(function(v){ return v.name === oldRv; })) rv.value = oldRv;
+        }
+        var r3 = await api("/consultations?select=*&order=id.asc");
+        if (r3.ok) {
+          var clist = await r3.json();
+          document.getElementById("active-consult-bar").innerHTML = clist.map(function(c){
+            return '<div style="display:inline-flex;align-items:center;gap:6px;background:#fff5f5;border:1px solid #feb2b2;color:#c53030;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:bold;margin:2px 4px;">' +
+              '💬 相談送信中【' + c.vendor + '】' + c.category + (c.detail ? '（' + c.detail.replace(/</g,"&lt;") + '）' : '') + ' - ' + c.staff_name +
+              ' <button type="button" class="btn btn-neu-sm" style="padding:1px 6px;" onclick="delConsult(' + c.id + ')">取消</button></div>';
+          }).join("");
+        }
+        var r1 = await api("/staff?select=*"); if (!r1.ok) throw new Error(await r1.text()); staffs = await r1.json();
+        var sOpts = '<option value="">-- 職員名を選択 --</option>' + staffs.map(function(s){ return '<option value="' + s.name + '">' + s.name + '</option>'; }).join("");
+        var sel1 = document.getElementById("login-staff"), old1 = sel1.value; sel1.innerHTML = sOpts; if (staffs.some(function(s){ return s.name === old1; })) sel1.value = old1; checkStaffReady();
+        var sel2 = document.getElementById("rep-login-staff"), old2 = sel2.value; sel2.innerHTML = sOpts; if (staffs.some(function(s){ return s.name === old2; })) sel2.value = old2; checkRepStaffReady();
+        document.getElementById("del-box").innerHTML = staffs.length ? staffs.map(function(s){
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:6px;border-radius:12px;box-shadow:inset 2px 2px 5px rgba(0,0,0,0.08);"><span>' + s.name + '</span><button type="button" class="btn btn-neu-sm" onclick="delS(\'' + s.name + '\')">削除</button></div>';
+        }).join("") : '<p style="font-size:13px; text-align:center;">登録されている職員はいません</p>';
+        var r2 = await api("/inventory?select=*&order=id.asc"); if (!r2.ok) throw new Error(await r2.text()); items = await r2.json();
+        var r4 = await api("/repairs?select=*&order=id.desc"); if (r4.ok) repairs = await r4.json();
+        var today = getTodayPrefix();
+        for (var i = 0; i < items.length; i++) {
+          var it = items.at(i);
+          if (it.delivery_checked && it.confirmed_at && it.confirmed_at.indexOf(today) !== 0) {
+            it.delivery_checked = false; it.confirmed_by = ""; it.confirmed_at = ""; it.last_added_qty = 0;
+            api("/inventory?id=eq." + it.id, { method: "PATCH", body: JSON.stringify({ delivery_checked: false, confirmed_by: "", confirmed_at: "", last_added_qty: 0 }) });
+          }
+        }
+        renderTable(); renderRepList(); document.getElementById("status").innerText = "";
+      } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
+    }
+    loadAll(); setInterval(loadAll, 5000);
+
+    
         // ここから s-9b
     function openEditTargetModal(focusField) {
       var list = currentFilteredItems.length ? currentFilteredItems : items;
