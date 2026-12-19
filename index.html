@@ -39,6 +39,9 @@
     .btn-primary:disabled, .btn-red:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
     .btn-locked { background: #cbd5e0 !important; color: #718096 !important; cursor: not-allowed !important; box-shadow: none !important; }
     .btn-neu-sm { padding: 4px 9px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
+    .btn-sq { border-radius: 5px !important; }
+    .btn-sq-sm { border-radius: 4px !important; }
+    .sq-ctrl { border-radius: 5px !important; }
     select, input[type="text"], input[type="password"], input[type="number"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #fbf4df; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; font-size: 15px; color: #4a4231; }
     .rep-theme select, .rep-theme input[type="text"], .rep-theme input[type="date"] { background: #f8ecec; box-shadow: inset 3px 3px 6px #dcc8c8, inset -3px -3px 6px #ffffff; color: #4a3535; font-size: 14px; }
     .auth-overlay { position: fixed; inset: 0; background: rgba(74, 66, 49, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
@@ -166,7 +169,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.7</span>
+      <span class="ver-text">Ver.1.5.8</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -197,7 +200,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.7</span>
+      <span class="ver-text">Ver.1.5.8</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -211,12 +214,13 @@
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <strong style="font-size:19px; color:#b7791f;">🦷 在庫管理一覧</strong>
-          <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;"></span>
+          <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:4px; font-size:12px; font-weight:bold;"></span>
           <span id="print-filter-meta" class="print-only-meta"></span>
         </div>
         <div class="no-print" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <select id="filter-vendor" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
-          <select id="filter-cat" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
+          <button type="button" class="btn btn-primary btn-sq" id="open-add-item-btn" style="padding:10px 16px; font-size:14.5px; margin-right:2px;">＋ 新規品目を登録</button>
+          <select id="filter-vendor" class="sq-ctrl" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
+          <select id="filter-cat" class="sq-ctrl" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
             <option value="ALL">すべての分類を表示</option>
             <option value="治療・治療補助材料">治療・治療補助材料</option>
             <option value="衛生士材料">衛生士材料</option>
@@ -226,10 +230,9 @@
             <option value="事務用品系">事務用品系</option>
             <option value="その他">その他</option>
           </select>
-          <button type="button" class="btn" id="print-btn">🖨 一覧印刷</button>
-          <button type="button" class="btn" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
-          <button type="button" class="btn btn-primary" id="open-add-item-btn">＋ 新規品目を登録</button>
-          <input type="text" id="item-search" placeholder="品名で検索" oninput="renderTable()" style="width:150px; padding:8px 10px; font-size:13px;">
+          <button type="button" class="btn btn-sq" id="print-btn">🖨 一覧印刷</button>
+          <button type="button" class="btn btn-sq" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
+          <input type="text" id="item-search" class="sq-ctrl" placeholder="品名で検索" oninput="renderTable()" style="width:150px; padding:8px 10px; font-size:13px;">
         </div>
       </div>
       <div id="edit-pick-banner" class="edit-pick-banner no-print">
@@ -259,7 +262,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.7</span>
+      <span class="ver-text">Ver.1.5.8</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -269,7 +272,7 @@
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px;">
           <strong style="font-size:19px; color:#c53030;">🔧 器具修理依頼リスト</strong>
-          <span id="rep-user-badge" style="background:#fed7d7; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;"></span>
+          <span id="rep-user-badge" style="background:#fed7d7; padding:4px 10px; border-radius:4px; font-size:12px; font-weight:bold;"></span>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <select id="rep-filter-vendor" onchange="renderRepList()" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての業者を表示</option></select>
@@ -285,11 +288,10 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.7</span>
+      <span class="ver-text">Ver.1.5.8</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
-
 
 
 
@@ -663,15 +665,15 @@
         var packBadge = (packQty > 1 || sUnit !== orderUnit)
           ? '<span style="font-size:11px; color:#744210; background:#f3e5c0; padding:1px 6px; border-radius:6px; margin-left:4px;">1' + orderUnit + '=' + packQty + sUnit + '</span>' : '';
         var statusBadge = ordQty > 0
-          ? '<span style="background:#bee3f8; color:#2b6cb0; padding:2px 6px; border-radius:6px; font-size:11px;">注文中(' + ordQty + orderUnit + ')</span>'
+          ? '<span style="background:#bee3f8; color:#2b6cb0; padding:2px 6px; border-radius:4px; font-size:11px;">注文中(' + ordQty + orderUnit + ')</span>'
           : (isLow && !it.dismissed_alert ? '<span class="alert-box no-print">注文しますか？<button type="button" class="btn btn-neu-sm" style="background:#fc8181;color:#fff;padding:1px 6px;" onclick="openOrderModal(' + it.id + ')">はい</button><button type="button" class="btn btn-neu-sm" style="padding:1px 6px;" onclick="dismissAlert(' + it.id + ')">いいえ</button></span>' : '');
         var makerStr = it.maker ? it.maker.replace(/</g,"&lt;") : '-';
         var priceStr = (it.unit_price !== null && it.unit_price !== undefined) ? Number(it.unit_price).toLocaleString() + '円' : '-';
         var tdText = tdQty > 0 ? ('+' + tdQty + orderUnit + (packQty > 1 ? ' (' + (tdQty * packQty) + sUnit + ')' : '')) : '-';
         var rowAttrs = isPicking ? (' class="edit-pick-row" onclick="onPickItemForEdit(' + it.id + ')"') : '';
         var orderBtnHtml = ordQty > 0
-          ? '<button type="button" class="btn btn-neu-sm btn-locked no-print" disabled style="padding:3px 7px; font-size:11px;">注文中</button>'
-          : '<button type="button" class="btn btn-neu-sm no-print" style="background:#feebc8; color:#9c4221; padding:3px 8px; font-size:11px;" onclick="openOrderModal(' + it.id + ')">注文</button>';
+          ? '<button type="button" class="btn btn-neu-sm btn-locked btn-sq-sm no-print" disabled style="padding:3px 7px; font-size:11px;">注文中</button>'
+          : '<button type="button" class="btn btn-neu-sm btn-sq-sm no-print" style="background:#feebc8; color:#9c4221; padding:3px 8px; font-size:11px;" onclick="openOrderModal(' + it.id + ')">注文</button>';
         return '<tr' + rowAttrs + '><td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
           '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div>' +
           '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select id="alert-num-' + it.id + '" class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitSelHtml + 'で注文予定</span></div></td>' +
@@ -680,9 +682,10 @@
           '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td><td style="font-size:12px;">' + priceStr + '</td>' +
           '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
           '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td><td class="no-print" style="font-size:11px; color:#5a7180;">' + (it.confirmed_at || '-') + '</td>' +
-          '<td class="no-print"><button type="button" class="btn btn-neu-sm" onclick="delItem(' + it.id + ')">削除</button></td></tr>';
+          '<td class="no-print"><button type="button" class="btn btn-neu-sm btn-sq-sm" onclick="delItem(' + it.id + ')">削除</button></td></tr>';
       }).join("");
     }
+
 
 
 
