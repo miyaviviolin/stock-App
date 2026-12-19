@@ -65,9 +65,10 @@
     .name-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
     .alert-box { display: inline-flex; align-items: center; gap: 4px; background: #fff5f5; border: 1px solid #feb2b2; color: #c53030; padding: 2px 6px; border-radius: 8px; font-size: 11px; }
     .alert-sel { width: auto; padding: 2px 4px; font-size: 11px; border-radius: 6px; box-shadow: inset 1px 1px 3px #dfd3b4; }
-    .qty-cell { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 14px; padding: 0 6px; }
-    .qty-num { font-size: 15px; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
+    .qty-cell { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; padding: 0 6px; }
+    .qty-num { font-size: 20px; font-weight: 900; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
     .qty-num.low { color: #e53e3e; }
+    .btn-th-edit { padding: 1px 6px; font-size: 10px; border-radius: 6px; margin-left: 4px; background: #fffaf0; border: 1px solid #d6bc8b; color: #744210; box-shadow: none; vertical-align: middle; }
     .chk-big { width: 20px; height: 20px; accent-color: #f39c12; cursor: pointer; }
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0 12px; }
     .cat-chip, .est-chip { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px; background: #fbf4df; box-shadow: 2px 2px 5px #dfd3b4, -2px -2px 5px #ffffff; font-size: 12px; font-weight: bold; cursor: pointer; }
@@ -90,7 +91,6 @@
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
     .modal-body { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #fbf4df; border-radius: 22px; padding: 20px; box-shadow: 8px 8px 16px #b8aa88; }
     .rep-theme .modal-body { background: #f8ecec; box-shadow: 8px 8px 16px #b89e9e; }
-
         .slip-sheet { background: #fff; color: #111; border: 2px solid #222; padding: 22px 24px; border-radius: 6px; margin-bottom: 14px; }
     .slip-tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
     .slip-tbl th, .slip-tbl td { border: 1px solid #333; padding: 8px 10px; text-align: left; }
@@ -104,7 +104,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #fff !important; padding: 0 !important; margin: 0 !important; height: auto !important; display: block !important; }
-      #login-screen, #rep-login-screen, #main-screen, #rep-main-screen, #item-modal, #consult-modal, #order-modal, #staff-modal, #rep-modal, .no-print { display: none !important; }
+      #login-screen, #rep-login-screen, #main-screen, #rep-main-screen, #item-modal, #consult-modal, #order-modal, #staff-modal, #rep-modal, #edit-item-modal, .no-print { display: none !important; }
       body.printing-stock #main-screen { display: block !important; width: 100% !important; max-width: 100% !important; height: auto !important; overflow: visible !important; }
       body.printing-stock .main-body { display: block !important; }
       body.printing-stock .top-bar { border-bottom: 2px solid #111 !important; margin-bottom: 6px !important; padding-bottom: 5px !important; }
@@ -117,7 +117,7 @@
       body.printing-stock td { box-shadow: none !important; border: 1px solid #555 !important; background: #fff !important; font-size: 14px !important; padding: 7px 5px !important; height: auto !important; border-radius: 0 !important; color: #111 !important; }
       body.printing-stock .vendor-tag { font-size: 12.5px !important; padding: 2px 6px !important; font-weight: 900 !important; min-width: 0 !important; }
       body.printing-stock .qty-cell { justify-content: center !important; padding: 0 !important; gap: 0 !important; }
-      body.printing-stock .qty-num { font-size: 16px !important; font-weight: 900 !important; text-align: center !important; }
+      body.printing-stock .qty-num { font-size: 18px !important; font-weight: 900 !important; text-align: center !important; }
       body.printing-stock .chk-big { width: 20px !important; height: 20px !important; }
       body.printing-stock .footer-bar { margin-top: 6px !important; }
       body.printing-slip #print-modal { position: static !important; background: #fff !important; display: block !important; padding: 0 !important; }
@@ -127,13 +127,15 @@
       .slip-tbl th, .slip-tbl td { padding: 5px 7px !important; }
       .stamp-box { margin-top: 10px !important; }
       .stamp-cell { width: 62px !important; }
-      .stamp-cell div:last-child { height: 42px !important; }
+      .stamp-cell div:last-child { height: 42px; }
     }
   </style>
 </head>
 
 
-    <!-- ここから s-3 -->
+
+
+  <!-- ここから s-3 -->
 <body>
   <div class="screen" id="login-screen">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -160,7 +162,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.3</span>
+      <span class="ver-text">Ver.1.5.4</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -191,7 +193,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.3</span>
+      <span class="ver-text">Ver.1.5.4</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -233,12 +235,12 @@
         <table>
           <thead>
             <tr>
-              <th style="width:8%;">注文先</th>
-              <th style="width:28%; text-align:left; padding-left:10px;">品名 / 発注点</th>
-              <th style="width:10%;">メーカー名</th>
-              <th class="bold-sep" style="width:12%;">現在数量</th>
+              <th style="width:9%;">注文先<button type="button" class="btn btn-th-edit no-print" onclick="openEditTargetModal('vendor')">変更</button></th>
+              <th style="width:27%; text-align:left; padding-left:10px;">品名 / 発注点<button type="button" class="btn btn-th-edit no-print" onclick="openEditTargetModal('name')">変更</button></th>
+              <th style="width:10%;">メーカー名<button type="button" class="btn btn-th-edit no-print" onclick="openEditTargetModal('maker')">変更</button></th>
+              <th class="bold-sep" style="width:13%;">現在数量<button type="button" class="btn btn-th-edit no-print" onclick="openEditTargetModal('qty')">変更</button></th>
               <th style="width:8%;">本日納品数</th>
-              <th style="width:8%;">単価</th>
+              <th style="width:7%;">単価</th>
               <th style="width:7%;">納品確認</th>
               <th style="width:8%;">確認者</th>
               <th class="no-print" style="width:6%;">確認日時</th>
@@ -250,7 +252,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.3</span>
+      <span class="ver-text">Ver.1.5.4</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -276,11 +278,10 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.3</span>
+      <span class="ver-text">Ver.1.5.4</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
-
 
 
 
@@ -373,6 +374,44 @@
   
 
     <!-- ここから s-6 -->
+  <div class="modal" id="edit-item-modal">
+    <div class="modal-body" style="max-width:460px;">
+      <h3 id="edit-modal-title" style="margin:0 0 12px; text-align:center; color:#b7791f;">✏️ 登録内容の変更・修正</h3>
+      <label style="font-size:12px; font-weight:bold;">変更する品目を選択</label>
+      <select id="edit-item-sel" onchange="onSelectEditItem()" style="margin:4px 0 12px;"></select>
+
+      <div id="edit-sec-vendor" style="margin-bottom:10px;">
+        <label style="font-size:12px; font-weight:bold;">注文先</label>
+        <select id="edit-vendor" style="margin-top:3px;"></select>
+      </div>
+
+      <div id="edit-sec-name" style="margin-bottom:10px;">
+        <label style="font-size:12px; font-weight:bold;">品名</label>
+        <input type="text" id="edit-name" style="margin-top:3px;">
+      </div>
+
+      <div id="edit-sec-maker" style="margin-bottom:10px;">
+        <label style="font-size:12px; font-weight:bold;">メーカー名</label>
+        <input type="text" id="edit-maker" placeholder="未設定" style="margin-top:3px;">
+      </div>
+
+      <div id="edit-sec-qty" style="margin-bottom:14px;">
+        <label style="font-size:12px; font-weight:bold;">現在数量 と 単位</label>
+        <div style="display:flex; gap:8px; align-items:center; margin-top:3px;">
+          <input type="number" id="edit-qty" min="0" style="flex:1.2; font-size:18px; font-weight:bold; text-align:center;">
+          <select id="edit-stock-unit" style="flex:1;">
+            <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn" onclick="document.getElementById('edit-item-modal').style.display='none'" style="flex:1;">閉じる</button>
+        <button type="button" class="btn btn-primary" id="edit-item-save" onclick="saveEditItem()" style="flex:1.5;">変更を保存する</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal" id="consult-modal">
     <div class="modal-body">
       <h3 style="margin:0 0 14px; text-align:center; color:#c53030;">💬 業者への相談・連絡登録</h3>
@@ -439,6 +478,10 @@
       <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
     </div>
   </div>
+
+
+
+  
 
     <!-- ここから s-7 -->
   <script>
@@ -513,7 +556,9 @@
 
 
 
-            // ここから s-8a
+        // ここから s-8a
+    var currentFilteredItems = [];
+
     function getAlertMode(it) {
       var orderUnit = it.unit || "個";
       var packQty = Math.max(1, Number(it.pack_qty || 1));
@@ -541,6 +586,7 @@
         var mk = (it.maker || "").toLowerCase();
         return nm.indexOf(q) !== -1 || mk.indexOf(q) !== -1;
       });
+      currentFilteredItems = filtered;
       var tbody = document.getElementById("item-tbody");
       if (filtered.length === 0) {
         tbody.innerHTML = '<tr><td colspan="10" style="border-radius:10px; color:#8c7b58; padding:18px;">該当する品目はありません</td></tr>';
@@ -576,13 +622,14 @@
           '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div>' +
           '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select id="alert-num-' + it.id + '" class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitSelHtml + 'で注文予定</span></div></td>' +
           '<td style="font-size:12px; color:#5e523a;">' + makerStr + '</td>' +
-          '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + sUnit + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
+          '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + '<span style="font-size:13px; margin-left:1px;">' + sUnit + '</span></span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td><td style="font-size:12px;">' + priceStr + '</td>' +
           '<td><input type="checkbox" class="chk-big" ' + (it.delivery_checked ? 'checked' : '') + ' onchange="toggleDelivery(' + it.id + ', this.checked)"></td>' +
           '<td style="color:#2b6cb0; font-size:12px;">' + (it.confirmed_by || '-') + '</td><td class="no-print" style="font-size:11px; color:#5a7180;">' + (it.confirmed_at || '-') + '</td>' +
           '<td class="no-print"><button type="button" class="btn btn-neu-sm" onclick="delItem(' + it.id + ')">削除</button></td></tr>';
       }).join("");
     }
+
 
 
         // ここから s-8b
@@ -652,50 +699,124 @@
       document.getElementById("print-modal").style.display = "flex";
     }
 
-        // ここから s-9a
-    async function loadAll() {
-      try {
-        var r0 = await api("/vendors?select=*&order=name.asc");
-        if (r0.ok) {
-          vendors = await r0.json();
-          var vOpts = vendors.map(function(v){ return '<option value="' + v.name + '">' + v.name + '</option>'; }).join("");
-          var fv = document.getElementById("filter-vendor"), oldFv = fv.value; fv.innerHTML = '<option value="ALL">すべての注文先を表示</option>' + vOpts; if (vendors.some(function(v){ return v.name === oldFv; })) fv.value = oldFv;
-          var rfv = document.getElementById("rep-filter-vendor"), oldRfv = rfv.value; rfv.innerHTML = '<option value="ALL">すべての業者を表示</option>' + vOpts; if (vendors.some(function(v){ return v.name === oldRfv; })) rfv.value = oldRfv;
-          var iv = document.getElementById("in-vendor"), oldIv = iv.value; iv.innerHTML = vOpts + '<option value="__ADD_V__">＋ 新しい業者を追加</option>'; if (vendors.some(function(v){ return v.name === oldIv; })) iv.value = oldIv;
-          var cv = document.getElementById("c-vendor"), oldCv = cv.value; cv.innerHTML = vOpts; if (vendors.some(function(v){ return v.name === oldCv; })) cv.value = oldCv;
-          var rv = document.getElementById("r-vendor"), oldRv = rv.value; rv.innerHTML = vOpts; if (vendors.some(function(v){ return v.name === oldRv; })) rv.value = oldRv;
-        }
-        var r3 = await api("/consultations?select=*&order=id.asc");
-        if (r3.ok) {
-          var clist = await r3.json();
-          document.getElementById("active-consult-bar").innerHTML = clist.map(function(c){
-            return '<div style="display:inline-flex;align-items:center;gap:6px;background:#fff5f5;border:1px solid #feb2b2;color:#c53030;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:bold;margin:2px 4px;">' +
-              '💬 相談送信中【' + c.vendor + '】' + c.category + (c.detail ? '（' + c.detail.replace(/</g,"&lt;") + '）' : '') + ' - ' + c.staff_name +
-              ' <button type="button" class="btn btn-neu-sm" style="padding:1px 6px;" onclick="delConsult(' + c.id + ')">取消</button></div>';
-          }).join("");
-        }
-        var r1 = await api("/staff?select=*"); if (!r1.ok) throw new Error(await r1.text()); staffs = await r1.json();
-        var sOpts = '<option value="">-- 職員名を選択 --</option>' + staffs.map(function(s){ return '<option value="' + s.name + '">' + s.name + '</option>'; }).join("");
-        var sel1 = document.getElementById("login-staff"), old1 = sel1.value; sel1.innerHTML = sOpts; if (staffs.some(function(s){ return s.name === old1; })) sel1.value = old1; checkStaffReady();
-        var sel2 = document.getElementById("rep-login-staff"), old2 = sel2.value; sel2.innerHTML = sOpts; if (staffs.some(function(s){ return s.name === old2; })) sel2.value = old2; checkRepStaffReady();
-        document.getElementById("del-box").innerHTML = staffs.length ? staffs.map(function(s){
-          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:6px;border-radius:12px;box-shadow:inset 2px 2px 5px rgba(0,0,0,0.08);"><span>' + s.name + '</span><button type="button" class="btn btn-neu-sm" onclick="delS(\'' + s.name + '\')">削除</button></div>';
-        }).join("") : '<p style="font-size:13px; text-align:center;">登録されている職員はいません</p>';
-        var r2 = await api("/inventory?select=*&order=id.asc"); if (!r2.ok) throw new Error(await r2.text()); items = await r2.json();
-        var r4 = await api("/repairs?select=*&order=id.desc"); if (r4.ok) repairs = await r4.json();
-        var today = getTodayPrefix();
-        for (var i = 0; i < items.length; i++) {
-          var it = items.at(i);
-          if (it.delivery_checked && it.confirmed_at && it.confirmed_at.indexOf(today) !== 0) {
-            it.delivery_checked = false; it.confirmed_by = ""; it.confirmed_at = ""; it.last_added_qty = 0;
-            api("/inventory?id=eq." + it.id, { method: "PATCH", body: JSON.stringify({ delivery_checked: false, confirmed_by: "", confirmed_at: "", last_added_qty: 0 }) });
-          }
-        }
-        renderTable(); renderRepList(); document.getElementById("status").innerText = "";
-      } catch (e) { document.getElementById("status").innerText = "エラー: " + e.message; }
-    }
-    loadAll(); setInterval(loadAll, 5000);
 
+        // ここから s-9b
+    function openEditTargetModal(focusField) {
+      var list = currentFilteredItems.length ? currentFilteredItems : items;
+      if (!list.length) return alert("変更できる品目がありません");
+      var titles = { vendor: "注文先の変更", name: "品名の変更", maker: "メーカー名の変更", qty: "現在数量・単位の変更" };
+      document.getElementById("edit-modal-title").innerText = "✏️ " + (titles[focusField] || "登録内容の変更");
+      var sel = document.getElementById("edit-item-sel");
+      sel.innerHTML = list.map(function(it) {
+        return '<option value="' + it.id + '">【' + it.vendor + '】' + it.item_name + '</option>';
+      }).join("");
+      var vSel = document.getElementById("edit-vendor");
+      vSel.innerHTML = vendors.map(function(v) {
+        return '<option value="' + v.name + '">' + v.name + '</option>';
+      }).join("");
+      onSelectEditItem();
+      document.getElementById("edit-item-modal").style.display = "flex";
+      setTimeout(function() {
+        var targetId = focusField === "vendor" ? "edit-vendor" : (focusField === "name" ? "edit-name" : (focusField === "maker" ? "edit-maker" : "edit-qty"));
+        var el = document.getElementById(targetId);
+        if (el) el.focus();
+      }, 60);
+    }
+
+    function onSelectEditItem() {
+      var id = Number(document.getElementById("edit-item-sel").value);
+      var it = items.find(function(x){ return x.id === id; });
+      if (!it) return;
+      document.getElementById("edit-vendor").value = it.vendor || "";
+      document.getElementById("edit-name").value = it.item_name || "";
+      document.getElementById("edit-maker").value = it.maker || "";
+      document.getElementById("edit-qty").value = Number(it.quantity || 0);
+      document.getElementById("edit-stock-unit").value = it.stock_unit || it.unit || "個";
+    }
+
+    async function saveEditItem() {
+      var id = Number(document.getElementById("edit-item-sel").value);
+      var newVendor = document.getElementById("edit-vendor").value;
+      var newName = document.getElementById("edit-name").value.trim();
+      var newMaker = document.getElementById("edit-maker").value.trim();
+      var newQty = Math.max(0, Number(document.getElementById("edit-qty").value || 0));
+      var newUnit = document.getElementById("edit-stock-unit").value;
+      if (!newVendor || !newName) return alert("注文先と品名は必須です");
+      var btn = document.getElementById("edit-item-save");
+      btn.disabled = true; btn.innerText = "保存中...";
+      var res = await api("/inventory?id=eq." + id, {
+        method: "PATCH",
+        body: JSON.stringify({
+          vendor: newVendor,
+          item_name: newName,
+          maker: newMaker,
+          quantity: newQty,
+          stock_unit: newUnit,
+          dismissed_alert: false
+        })
+      });
+      btn.disabled = false; btn.innerText = "変更を保存する";
+      if (!res.ok) return alert("保存エラー: " + await res.text());
+      document.getElementById("edit-item-modal").style.display = "none";
+      await loadAll();
+    }
+
+    async function openOne(id, curQty) {
+      if (curQty <= 0) return alert("すでに在庫は0です");
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ quantity: curQty - 1, dismissed_alert: false }) });
+      await loadAll();
+    }
+    async function changeAlertQty(id, val) {
+      var it = items.find(function(x){ return x.id === id; });
+      var packQty = it ? Math.max(1, Number(it.pack_qty || 1)) : 1;
+      var uEl = document.getElementById("alert-unit-" + id);
+      var mode = uEl ? uEl.value : (it ? getAlertMode(it) : "STOCK");
+      localStorage.setItem("fdc_alert_unit_" + id, mode);
+      var realQty = (mode === "ORDER") ? (Number(val) * packQty) : Number(val);
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ alert_qty: realQty, dismissed_alert: false }) });
+      await loadAll();
+    }
+    async function changeAlertUnit(id, mode) {
+      localStorage.setItem("fdc_alert_unit_" + id, mode);
+      var nEl = document.getElementById("alert-num-" + id);
+      var numVal = nEl ? Number(nEl.value) : 1;
+      await changeAlertQty(id, numVal);
+    }
+    async function dismissAlert(id) {
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ dismissed_alert: true }) });
+      await loadAll();
+    }
+    function openOrderModal(id) {
+      var it = items.find(function(x){ return x.id === id; }); if (!it) return; orderTargetId = id;
+      document.getElementById("order-target-name").innerText = "【" + it.vendor + "】" + it.item_name + "（注文単位：" + (it.unit || "個") + "）";
+      document.getElementById("order-qty-input").value = "1"; document.getElementById("order-modal").style.display = "flex";
+    }
+    document.getElementById("order-cancel").onclick = function() { document.getElementById("order-modal").style.display = "none"; };
+    document.getElementById("order-submit").onclick = async function() {
+      var q = Number(document.getElementById("order-qty-input").value); if (q <= 0) return alert("1以上の数量を入力してください");
+      await api("/inventory?id=eq." + orderTargetId, { method: "PATCH", body: JSON.stringify({ ordered_qty: q, dismissed_alert: false }) });
+      document.getElementById("order-modal").style.display = "none"; await loadAll();
+    };
+    async function toggleDelivery(id, isChecked) {
+      var target = items.find(function(x){ return x.id === id; });
+      var curQty = target ? Number(target.quantity || 0) : 0, addBox = target ? Number(target.today_delivery || 0) : 0;
+      var packQty = target ? Math.max(1, Number(target.pack_qty || 1)) : 1, lastAddStock = target ? Number(target.last_added_qty || 0) : 0;
+      var now = new Date(), ts = getTodayPrefix() + " " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+      var addedStock = addBox * packQty, restoredBox = Math.round(lastAddStock / packQty);
+      var payload = isChecked
+        ? { delivery_checked: true, confirmed_by: currentUser, confirmed_at: ts, quantity: curQty + addedStock, today_delivery: 0, last_added_qty: addedStock, dismissed_alert: false }
+        : { delivery_checked: false, confirmed_by: "", confirmed_at: "", quantity: Math.max(0, curQty - lastAddStock), today_delivery: addBox + restoredBox, last_added_qty: 0 };
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify(payload) }); await loadAll();
+    }
+    async function delItem(id) { if (confirm("この品目を削除しますか？")) { await api("/inventory?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
+    async function toggleReturn(id, nextState) {
+      await api("/repairs?id=eq." + id, { method: "PATCH", body: JSON.stringify({ is_returned: nextState }) });
+      await loadAll(); if (nextState) openPrintSlip(id);
+    }
+    async function delRep(id) { if (confirm("この修理依頼記録を削除しますか？")) { await api("/repairs?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
+
+
+    
 
 
         // ここから s-9b
