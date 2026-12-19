@@ -133,7 +133,7 @@
 </head>
 
 
-  <!-- ここから s-3 -->
+    <!-- ここから s-3 -->
 <body>
   <div class="screen" id="login-screen">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -160,7 +160,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.2</span>
+      <span class="ver-text">Ver.1.5.3</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -191,7 +191,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.2</span>
+      <span class="ver-text">Ver.1.5.3</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -250,7 +250,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.2</span>
+      <span class="ver-text">Ver.1.5.3</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -276,10 +276,11 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.2</span>
+      <span class="ver-text">Ver.1.5.3</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
+
 
 
 
@@ -311,18 +312,20 @@
         <div style="flex:1;"><label style="font-size:13px; font-weight:bold;">メーカー名（任意）</label><input type="text" id="in-maker" placeholder="例：ライオン" style="margin-top:4px;"></div>
       </div>
       <div class="conv-box">
-        <div style="font-size:12px; font-weight:bold; color:#744210; margin-bottom:6px;">📦 注文・納品単位と、開封単位（入数）の設定</div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; font-weight:bold;">
-          <span>注文・納品 1</span>
-          <select id="in-unit" onchange="syncStockUnit()" style="width:86px; padding:6px 8px; font-size:13px;">
+        <div style="font-size:12px; font-weight:bold; color:#744210; margin-bottom:7px;">📦 注文・納品単位と、開封単位（入数）の設定</div>
+        <div style="display:flex; gap:5px; align-items:center; flex-wrap:nowrap; font-size:12.5px; font-weight:bold; white-space:nowrap;">
+          <span style="display:inline-flex; align-items:center; gap:4px; background:#e4cca0; border:1.5px solid #b7791f; color:#5c3409; padding:3px 7px; border-radius:9px;">
+            <span>注文・納品 1</span>
+            <select id="in-unit" onchange="syncStockUnit()" style="width:70px; padding:4px 5px; font-size:12.5px; font-weight:bold; background:#fffdf7; box-shadow:none; border:1px solid #b7791f; color:#5c3409;">
+              <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
+            </select>
+          </span>
+          <span>あたり＝</span>
+          <input type="number" id="in-pack" value="1" min="1" oninput="checkItemReady()" style="width:54px; padding:5px 4px; text-align:center; font-size:13.5px;">
+          <select id="in-stock-unit" style="width:70px; padding:5px 5px; font-size:12.5px;">
             <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
           </select>
-          <span>あたり ＝</span>
-          <input type="number" id="in-pack" value="1" min="1" oninput="checkItemReady()" style="width:68px; padding:6px 8px; text-align:center; font-size:14px;">
-          <select id="in-stock-unit" style="width:86px; padding:6px 8px; font-size:13px;">
-            <option value="個">個</option><option value="本">本</option><option value="箱">箱</option><option value="ケース">ケース</option><option value="袋">袋</option><option value="瓶">瓶</option><option value="組">組</option>
-          </select>
-          <span>入り（開封単位）</span>
+          <span>入り(開封単位)</span>
         </div>
       </div>
       <div style="display:flex; gap:10px; align-items:flex-end; margin-bottom:14px;">
@@ -335,7 +338,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal" id="rep-modal">
     <div class="modal-body">
       <h3 style="margin:0 0 12px; text-align:center; color:#c53030;">🔧 修理依頼伝票の登録</h3>
@@ -367,6 +369,8 @@
       </div>
     </div>
   </div>
+
+  
 
     <!-- ここから s-6 -->
   <div class="modal" id="consult-modal">
@@ -507,7 +511,24 @@
       if (opt.headers) { for (var k in opt.headers) h[k] = opt.headers[k]; } opt.headers = h; return fetch(SB_URL + path, opt);
     }
 
-        // ここから s-8a
+
+
+            // ここから s-8a
+    function getAlertMode(it) {
+      var orderUnit = it.unit || "個";
+      var packQty = Math.max(1, Number(it.pack_qty || 1));
+      var sUnit = it.stock_unit || orderUnit;
+      var alertQty = (it.alert_qty !== null && it.alert_qty !== undefined) ? Number(it.alert_qty) : 1;
+      var canBox = (packQty > 1 && orderUnit !== sUnit);
+      var saved = localStorage.getItem("fdc_alert_unit_" + it.id);
+      if (canBox) {
+        if (saved === "ORDER") return "ORDER";
+        if (saved === "STOCK") return "STOCK";
+        if (alertQty > 0 && alertQty % packQty === 0) return "ORDER";
+      }
+      return "STOCK";
+    }
+
     function renderTable() {
       var fv = document.getElementById("filter-vendor").value;
       var fc = document.getElementById("filter-cat").value;
@@ -531,9 +552,18 @@
         var alertQty = (it.alert_qty !== null && it.alert_qty !== undefined) ? Number(it.alert_qty) : 1;
         var ordQty = Number(it.ordered_qty || 0), tdQty = Number(it.today_delivery || 0);
         var isLow = it.quantity <= alertQty, opts = "";
+        var canBox = (packQty > 1 && orderUnit !== sUnit);
+        var aMode = getAlertMode(it);
+        var dispAlertNum = (aMode === "ORDER") ? Math.max(1, Math.round(alertQty / packQty)) : alertQty;
         for (var n = 0; n <= 20; n++) {
-          opts += '<option value="' + n + '"' + (n === alertQty ? ' selected' : '') + '>' + n + '</option>';
+          opts += '<option value="' + n + '"' + (n === dispAlertNum ? ' selected' : '') + '>' + n + '</option>';
         }
+        var unitSelHtml = canBox
+          ? '<select id="alert-unit-' + it.id + '" class="alert-sel" onchange="changeAlertUnit(' + it.id + ', this.value)">' +
+              '<option value="STOCK"' + (aMode === "STOCK" ? ' selected' : '') + '>' + sUnit + '</option>' +
+              '<option value="ORDER"' + (aMode === "ORDER" ? ' selected' : '') + '>' + orderUnit + '</option>' +
+            '</select>'
+          : ('<span>' + sUnit + '</span>');
         var packBadge = (packQty > 1 || sUnit !== orderUnit)
           ? '<span style="font-size:11px; color:#744210; background:#f3e5c0; padding:1px 6px; border-radius:6px; margin-left:4px;">1' + orderUnit + '=' + packQty + sUnit + '</span>' : '';
         var statusBadge = ordQty > 0
@@ -544,7 +574,7 @@
         var tdText = tdQty > 0 ? ('+' + tdQty + orderUnit + (packQty > 1 ? ' (' + (tdQty * packQty) + sUnit + ')' : '')) : '-';
         return '<tr><td><span class="vendor-tag" style="' + getVendorStyle(it.vendor) + '">' + it.vendor + '</span></td>' +
           '<td><div class="name-flex"><div><span>' + it.item_name.replace(/</g,"&lt;") + '</span>' + packBadge + ' ' + statusBadge + '</div>' +
-          '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + sUnit + 'で注文予定</span></div></td>' +
+          '<span class="no-print" style="font-size:11px; color:#744210; white-space:nowrap;">残<select id="alert-num-' + it.id + '" class="alert-sel" onchange="changeAlertQty(' + it.id + ', this.value)">' + opts + '</select>' + unitSelHtml + 'で注文予定</span></div></td>' +
           '<td style="font-size:12px; color:#5e523a;">' + makerStr + '</td>' +
           '<td class="bold-sep"><div class="qty-cell"><span class="qty-num' + (isLow ? ' low' : '') + '">' + it.quantity + sUnit + '</span><button type="button" class="btn btn-neu-sm no-print" onclick="openOne(' + it.id + ',' + it.quantity + ')">開封</button></div></td>' +
           '<td style="color:#2b8a3e; font-size:12px;">' + tdText + '</td><td style="font-size:12px;">' + priceStr + '</td>' +
@@ -666,6 +696,8 @@
     }
     loadAll(); setInterval(loadAll, 5000);
 
+
+
         // ここから s-9b
     async function openOne(id, curQty) {
       if (curQty <= 0) return alert("すでに在庫は0です");
@@ -673,8 +705,20 @@
       await loadAll();
     }
     async function changeAlertQty(id, val) {
-      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ alert_qty: Number(val), dismissed_alert: false }) });
+      var it = items.find(function(x){ return x.id === id; });
+      var packQty = it ? Math.max(1, Number(it.pack_qty || 1)) : 1;
+      var uEl = document.getElementById("alert-unit-" + id);
+      var mode = uEl ? uEl.value : (it ? getAlertMode(it) : "STOCK");
+      localStorage.setItem("fdc_alert_unit_" + id, mode);
+      var realQty = (mode === "ORDER") ? (Number(val) * packQty) : Number(val);
+      await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ alert_qty: realQty, dismissed_alert: false }) });
       await loadAll();
+    }
+    async function changeAlertUnit(id, mode) {
+      localStorage.setItem("fdc_alert_unit_" + id, mode);
+      var nEl = document.getElementById("alert-num-" + id);
+      var numVal = nEl ? Number(nEl.value) : 1;
+      await changeAlertQty(id, numVal);
     }
     async function dismissAlert(id) {
       await api("/inventory?id=eq." + id, { method: "PATCH", body: JSON.stringify({ dismissed_alert: true }) });
@@ -708,6 +752,10 @@
       await loadAll(); if (nextState) openPrintSlip(id);
     }
     async function delRep(id) { if (confirm("この修理依頼記録を削除しますか？")) { await api("/repairs?id=eq." + id, { method: "DELETE" }); await loadAll(); } }
+
+
+
+    
 
         // ここから s-9c
     document.getElementById("print-btn").onclick = function() {
