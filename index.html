@@ -25,81 +25,83 @@
   </script>
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
-    body { margin: 0; padding: 10px; background: #fbf4df; color: #4a4231; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; touch-action: manipulation; transition: background 0.2s; }
-    body.rep-theme { background: #f8ecec; color: #4a3535; }
-    .screen { width: 100%; max-width: 1280px; background: #fbf4df; border-radius: 22px; padding: 14px 20px; box-shadow: 10px 10px 20px #dfd3b4, -10px -10px 20px #ffffff; display: flex; flex-direction: column; justify-content: space-between; }
-    .screen.rep-box { background: #f8ecec; box-shadow: 10px 10px 20px #dcc8c8, -10px -10px 20px #ffffff; }
+    body { margin: 0; padding: 10px; background: #f2ead3; color: #3b321e; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; touch-action: manipulation; transition: background 0.2s; }
+    body.rep-theme { background: #efe2e2; color: #3d2828; }
+    .screen { width: 100%; max-width: 1280px; background: #fffdf7; border: 2px solid #d4b97c; border-radius: 6px; padding: 14px 18px; box-shadow: 0 3px 10px rgba(92, 70, 24, 0.12); display: flex; flex-direction: column; justify-content: space-between; }
+    .screen.rep-box { background: #fffafa; border-color: #d49a9a; box-shadow: 0 3px 10px rgba(92, 34, 34, 0.12); }
     #main-screen, #rep-main-screen { height: calc(100vh - 20px); overflow: hidden; }
     .main-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-    .btn { background: #fbf4df; border: none; border-radius: 12px; padding: 9px 14px; font-weight: bold; color: #4a4231; cursor: pointer; box-shadow: 3px 3px 6px #dfd3b4, -3px -3px 6px #ffffff; font-size: 13px; }
-    .btn:active { box-shadow: inset 2px 2px 5px #dfd3b4, inset -2px -2px 5px #ffffff; }
-    .rep-theme .btn { background: #f8ecec; color: #4a3535; box-shadow: 3px 3px 6px #dcc8c8, -3px -3px 6px #ffffff; }
-    .btn-primary { background: #f39c12 !important; color: #fff !important; transition: opacity 0.2s; }
-    .btn-red { background: #e53e3e !important; color: #fff !important; transition: opacity 0.2s; }
-    .btn-primary:disabled, .btn-red:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
-    .btn-locked { background: #cbd5e0 !important; color: #718096 !important; cursor: not-allowed !important; box-shadow: none !important; }
-    .btn-neu-sm { padding: 4px 9px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
+    .btn { background: #fcf6e3; border: 1.5px solid #c7a967; border-bottom-width: 3px; border-radius: 4px; padding: 8px 13px; font-weight: bold; color: #4a3b1c; cursor: pointer; font-size: 13px; }
+    .btn:active { transform: translateY(1px); border-bottom-width: 1.5px; background: #f5e8c4; }
+    .rep-theme .btn { background: #faebeb; border-color: #c78b8b; color: #4a2626; }
+    .btn-primary { background: #f59e0b !important; border-color: #b45309 !important; color: #fff !important; text-shadow: 0 1px 1px rgba(120,53,15,0.35); transition: opacity 0.2s; }
+    .btn-red { background: #dc2626 !important; border-color: #991b1b !important; color: #fff !important; transition: opacity 0.2s; }
+    .btn-primary:disabled, .btn-red:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+    .btn-locked { background: #e2e8f0 !important; border-color: #cbd5e1 !important; color: #64748b !important; cursor: not-allowed !important; transform: none !important; }
+    .btn-neu-sm { padding: 3px 8px; font-size: 11.5px; border-radius: 3px; border-bottom-width: 2px; white-space: nowrap; }
     .btn-sq { border-radius: 3px !important; }
     .btn-sq-sm { border-radius: 2px !important; }
     .sq-ctrl { border-radius: 3px !important; }
-    select, input[type="text"], input[type="password"], input[type="number"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #fbf4df; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; font-size: 15px; color: #4a4231; }
-    .rep-theme select, .rep-theme input[type="text"], .rep-theme input[type="date"] { background: #f8ecec; box-shadow: inset 3px 3px 6px #dcc8c8, inset -3px -3px 6px #ffffff; color: #4a3535; font-size: 14px; }
-    .auth-overlay { position: fixed; inset: 0; background: rgba(74, 66, 49, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .auth-box { width: 100%; max-width: 380px; background: #fbf4df; border-radius: 22px; padding: 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.3); text-align: center; }
+    select, input[type="text"], input[type="password"], input[type="number"], input[type="date"] { width: 100%; padding: 8px 10px; border: 1.5px solid #c7a967; border-radius: 4px; background: #ffffff; font-size: 14px; color: #3b321e; }
+    select:focus, input:focus { outline: none; border-color: #d97706; background: #fffbeb; }
+    .rep-theme select, .rep-theme input[type="text"], .rep-theme input[type="date"] { border-color: #c78b8b; color: #3d2828; }
+    .auth-overlay { position: fixed; inset: 0; background: rgba(59, 50, 30, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .auth-box { width: 100%; max-width: 380px; background: #fffdf7; border: 2px solid #d4b97c; border-radius: 6px; padding: 22px; box-shadow: 0 12px 28px rgba(0,0,0,0.28); text-align: center; }
+
 
 
 
     
         /* ここから s-2 */
     .login-center { max-width: 720px; width: 100%; margin: 0 auto; text-align: center; }
-    .login-title { font-size: 32px; color: #b7791f; margin: 0 0 8px; line-height: 1.25; }
-    .clock { font-size: 18px; font-weight: bold; color: #744210; max-width: 420px; margin: 0 auto 10px; padding: 8px; border-radius: 14px; box-shadow: inset 3px 3px 6px #dfd3b4, inset -3px -3px 6px #ffffff; }
-    .rep-theme .clock { color: #742a2a; box-shadow: inset 3px 3px 6px #dcc8c8, inset -3px -3px 6px #ffffff; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid #ebdcb9; }
-    .rep-theme .top-bar { border-bottom-color: #e8d2d2; }
-    .table-wrap { overflow: auto; flex: 1; min-height: 0; padding-right: 4px; }
-    table { width: 100%; border-collapse: separate; border-spacing: 0 5px; min-width: 1020px; }
-    th { position: sticky; top: 0; z-index: 10; background: #fbf4df; text-align: center; font-size: 12px; color: #744210; padding: 6px 4px; font-weight: bold; box-shadow: 0 2px 3px rgba(223, 211, 180, 0.5); }
-    td { background: #fbf4df; padding: 5px 6px; text-align: center; font-size: 13px; font-weight: bold; box-shadow: 0 2px 4px #dfd3b4; height: 38px; }
-    td:first-child { border-radius: 10px 0 0 10px; }
-    td:last-child { border-radius: 0 10px 10px 0; }
-    .bold-sep { border-right: 3px solid #9c7a3c !important; }
+    .login-title { font-size: 32px; color: #b45309; margin: 0 0 8px; line-height: 1.25; }
+    .clock { font-size: 18px; font-weight: bold; color: #78350f; background: #fef3c7; border: 1.5px solid #f59e0b; max-width: 420px; margin: 0 auto 12px; padding: 8px; border-radius: 4px; }
+    .rep-theme .clock { color: #7f1d1d; background: #fee2e2; border-color: #ef4444; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid #f59e0b; }
+    .rep-theme .top-bar { border-bottom-color: #dc2626; }
+    .table-wrap { overflow: auto; flex: 1; min-height: 0; border: 1.5px solid #b89856; border-radius: 3px; background: #ffffff; }
+    table { width: 100%; border-collapse: collapse; border-spacing: 0; min-width: 1020px; }
+    th { position: sticky; top: 0; z-index: 10; background: #fde68a; border: 1px solid #b89856; border-bottom: 2px solid #926c24; text-align: center; font-size: 12px; color: #5c3c08; padding: 7px 5px; font-weight: bold; }
+    td { background: #ffffff; border: 1px solid #d6c59e; padding: 5px 6px; text-align: center; font-size: 13px; font-weight: bold; height: 38px; }
+    tbody tr:nth-child(even) td { background: #fffdf5; }
+    tbody tr:hover td { background: #fef9e7; }
+    .bold-sep { border-right: 2.5px solid #926c24 !important; }
     .vendor-tag { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 12px; min-width: 60px; }
     .name-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
-    .alert-box { display: inline-flex; align-items: center; gap: 4px; background: #fff5f5; border: 1px solid #feb2b2; color: #c53030; padding: 2px 6px; border-radius: 8px; font-size: 11px; }
-    .alert-sel { width: auto; padding: 2px 4px; font-size: 11px; border-radius: 6px; box-shadow: inset 1px 1px 3px #dfd3b4; }
-    .qty-cell { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; padding: 0 6px; }
-    .qty-num { font-size: 20px; font-weight: 900; color: #2b6cb0; text-align: right; flex: 1; white-space: nowrap; }
-    .qty-num.low { color: #e53e3e; }
-    .btn-th-edit { padding: 1px 6px; font-size: 10px; border-radius: 6px; margin-left: 4px; background: #fffaf0; border: 1px solid #d6bc8b; color: #744210; box-shadow: none; vertical-align: middle; }
-    .btn-th-edit.active-pick { background: #dd6b20 !important; color: #fff !important; border-color: #9c4221 !important; }
-    .edit-pick-banner { display: none; align-items: center; justify-content: center; gap: 10px; background: #fffaf0; border: 2px solid #dd6b20; color: #7b341e; padding: 6px 12px; border-radius: 12px; font-size: 13.5px; font-weight: bold; margin-bottom: 6px; }
+    .alert-box { display: inline-flex; align-items: center; gap: 4px; background: #fef2f2; border: 1px solid #f87171; color: #b91c1c; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+    .alert-sel { width: auto; padding: 2px 4px; font-size: 11px; border: 1px solid #c7a967; border-radius: 3px; background: #fffbeb; }
+    .qty-cell { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; padding: 0 4px; }
+    .qty-num { font-size: 20px; font-weight: 900; color: #1d4ed8; text-align: right; flex: 1; white-space: nowrap; }
+    .qty-num.low { color: #dc2626; }
+    .btn-th-edit { padding: 1px 6px; font-size: 10px; border-radius: 2px; margin-left: 4px; background: #fffbeb; border: 1px solid #926c24; color: #78350f; vertical-align: middle; }
+    .btn-th-edit.active-pick { background: #d97706 !important; color: #fff !important; border-color: #78350f !important; }
+    .edit-pick-banner { display: none; align-items: center; justify-content: center; gap: 10px; background: #fef3c7; border: 2px solid #d97706; color: #78350f; padding: 6px 12px; border-radius: 3px; font-size: 13.5px; font-weight: bold; margin-bottom: 6px; }
     tr.edit-pick-row { cursor: pointer; }
-    tr.edit-pick-row td { background: #fffdf5 !important; border-top: 1.5px solid #f6ad55; border-bottom: 1.5px solid #f6ad55; transition: background 0.12s; }
-    tr.edit-pick-row:hover td { background: #feebc8 !important; }
-    .chk-big { width: 20px; height: 20px; accent-color: #f39c12; cursor: pointer; }
+    tr.edit-pick-row td { background: #fffbeb !important; border-top: 1.5px solid #f59e0b; border-bottom: 1.5px solid #f59e0b; }
+    tr.edit-pick-row:hover td { background: #fde68a !important; }
+    .chk-big { width: 20px; height: 20px; accent-color: #f59e0b; cursor: pointer; }
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0 12px; }
-    .cat-chip, .est-chip { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px; background: #fbf4df; box-shadow: 2px 2px 5px #dfd3b4, -2px -2px 5px #ffffff; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .est-chip { flex: 1; justify-content: center; background: #f8ecec; box-shadow: 2px 2px 5px #dcc8c8, -2px -2px 5px #ffffff; font-size: 13px; }
-    .cat-chip input, .est-chip input { width: 15px; height: 15px; accent-color: #f39c12; margin: 0; }
-    .est-chip input { accent-color: #e53e3e; }
+    .cat-chip, .est-chip { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1.5px solid #d4b97c; border-radius: 4px; background: #fffdf7; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .est-chip { flex: 1; justify-content: center; background: #fffafa; border-color: #d49a9a; font-size: 13px; }
+    .cat-chip input, .est-chip input { width: 15px; height: 15px; accent-color: #f59e0b; margin: 0; }
+    .est-chip input { accent-color: #dc2626; }
     .est-row { display: flex; gap: 8px; margin-top: 4px; }
-    .conv-box { background: #f6ebd0; border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+    .conv-box { background: #fef9e7; border: 1.5px solid #e6c87a; border-radius: 4px; padding: 10px 12px; margin-bottom: 12px; }
     .list-wrap { overflow-y: auto; flex: 1; min-height: 0; padding-right: 4px; }
-    .rep-card { background: #f8ecec; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; box-shadow: 4px 4px 8px #dcc8c8, -4px -4px 8px #ffffff; }
-    .rep-card.done { opacity: 0.72; }
-    .rep-main { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #dcc8c8; }
+    .rep-card { background: #ffffff; border: 1.5px solid #d49a9a; border-left: 5px solid #dc2626; border-radius: 4px; padding: 11px 14px; margin-bottom: 8px; }
+    .rep-card.done { opacity: 0.72; border-left-color: #16a34a; }
+    .rep-main { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d49a9a; }
     .rep-focus { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; flex: 1; }
     .rep-title-line { font-size: 17px; font-weight: bold; color: #2d1f1f; line-height: 1.4; }
-    .lot-pill { display: inline-block; background: #fff; border: 1px solid #e2c6c6; color: #742a2a; padding: 1px 10px; border-radius: 8px; font-size: 17px; font-weight: bold; margin-left: 8px; }
-    .rep-sub-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; font-size: 11px; color: #6e4e4e; background: #f2e2e2; padding: 5px 10px; border-radius: 10px; }
-    .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-top: 4px; }
-    .ver-text { font-size: 14px; color: #97835c; font-weight: bold; }
-    .rep-theme .ver-text { color: #9c7a7a; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
-    .modal-body { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #fbf4df; border-radius: 22px; padding: 20px; box-shadow: 8px 8px 16px #b8aa88; }
-    .rep-theme .modal-body { background: #f8ecec; box-shadow: 8px 8px 16px #b89e9e; }
-    .slip-sheet { background: #fff; color: #111; border: 2px solid #222; padding: 22px 24px; border-radius: 6px; margin-bottom: 14px; }
+    .lot-pill { display: inline-block; background: #fef2f2; border: 1.5px solid #f87171; color: #7f1d1d; padding: 1px 10px; border-radius: 3px; font-size: 17px; font-weight: bold; margin-left: 8px; }
+    .rep-sub-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; font-size: 11px; color: #5c3a3a; background: #fdf2f2; border: 1px solid #eccaca; padding: 5px 10px; border-radius: 3px; }
+    .footer-bar { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 8px; padding-top: 6px; border-top: 1px solid #e6d5ad; }
+    .ver-text { font-size: 13px; color: #8c733e; font-weight: bold; }
+    .rep-theme .ver-text { color: #8c6262; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .modal-body { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; background: #fffdf7; border: 2px solid #d4b97c; border-radius: 6px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+    .rep-theme .modal-body { background: #fffafa; border-color: #d49a9a; }
+    .slip-sheet { background: #fff; color: #111; border: 2px solid #222; padding: 22px 24px; border-radius: 4px; margin-bottom: 14px; }
     .slip-tbl { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
     .slip-tbl th, .slip-tbl td { border: 1px solid #333; padding: 8px 10px; text-align: left; }
     .slip-tbl th { background: #f4f4f4; width: 24%; font-weight: bold; }
@@ -118,8 +120,8 @@
       body.printing-stock .top-bar { border-bottom: 2px solid #111 !important; margin-bottom: 6px !important; padding-bottom: 5px !important; }
       body.printing-stock .top-bar strong { font-size: 20px !important; color: #111 !important; }
       body.printing-stock .print-only-meta { display: inline-block !important; font-size: 13px !important; font-weight: bold !important; color: #111 !important; margin-left: 8px !important; }
-      body.printing-stock .table-wrap { overflow: visible !important; padding-right: 0 !important; }
-      body.printing-stock .screen { box-shadow: none !important; background: #fff !important; padding: 0 !important; border-radius: 0 !important; }
+      body.printing-stock .table-wrap { overflow: visible !important; border: none !important; }
+      body.printing-stock .screen { border: none !important; box-shadow: none !important; background: #fff !important; padding: 0 !important; border-radius: 0 !important; }
       body.printing-stock table { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; border-spacing: 0 !important; }
       body.printing-stock th { position: static !important; background: #e2e8f0 !important; color: #111 !important; font-size: 12.5px !important; padding: 7px 4px !important; border: 1.5px solid #333 !important; box-shadow: none !important; white-space: nowrap !important; }
       body.printing-stock td { box-shadow: none !important; border: 1px solid #555 !important; background: #fff !important; font-size: 14px !important; padding: 7px 5px !important; height: auto !important; border-radius: 0 !important; color: #111 !important; }
@@ -127,9 +129,9 @@
       body.printing-stock .qty-cell { justify-content: center !important; padding: 0 !important; gap: 0 !important; }
       body.printing-stock .qty-num { font-size: 18px !important; font-weight: 900 !important; text-align: center !important; }
       body.printing-stock .chk-big { width: 20px !important; height: 20px !important; }
-      body.printing-stock .footer-bar { margin-top: 6px !important; }
+      body.printing-stock .footer-bar { margin-top: 6px !important; border: none !important; }
       body.printing-slip #print-modal { position: static !important; background: #fff !important; display: block !important; padding: 0 !important; }
-      body.printing-slip #print-modal .modal-body { max-width: 100% !important; max-height: none !important; box-shadow: none !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      body.printing-slip #print-modal .modal-body { max-width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; background: #fff !important; padding: 0 !important; overflow: visible !important; }
       .slip-sheet { border: 2px solid #000 !important; margin: 0 !important; padding: 12px 14px !important; }
       .slip-tbl { margin-top: 8px !important; font-size: 11px !important; }
       .slip-tbl th, .slip-tbl td { padding: 5px 7px !important; }
@@ -146,10 +148,10 @@
 <body>
   <div class="screen" id="login-screen">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <button type="button" class="btn" onclick="switchMode('repair')" style="font-size:15px; padding:10px 18px; border-radius:14px; background:#fed7d7; color:#c53030;">🔧 器具修理依頼システムへ ➡</button>
+      <button type="button" class="btn" onclick="switchMode('repair')" style="font-size:15px; padding:10px 18px; background:#fee2e2; border-color:#ef4444; color:#b91c1c;">🔧 器具修理依頼システムへ ➡</button>
       <div style="display:flex; gap:8px; align-items:center;">
-        <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:13px; padding:10px 14px; border-radius:14px;">🔑 再認証</button>
-        <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
+        <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:13px; padding:10px 14px;">🔑 再認証</button>
+        <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px;">👤 職員の登録・削除</button>
       </div>
     </div>
     <div class="login-center">
@@ -159,7 +161,7 @@
         <div style="text-align:left; font-size:12px; font-weight:bold; margin-bottom:3px;">職員名を選択してください</div>
         <select id="login-staff" onchange="checkStaffReady()"><option value="">-- 職員名を選択 --</option></select>
       </div>
-      <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#b7791f; text-align:center;">
+      <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#b45309; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
           <div>① 職員名を選択</div>
@@ -169,28 +171,28 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.9</span>
+      <span class="ver-text">Ver.1.6.9</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
-      <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
+      <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:16px 44px; font-size:22px;">入室 ➡</button>
     </div>
   </div>
 
   <div class="screen rep-box" id="rep-login-screen" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <button type="button" class="btn" onclick="switchMode('stock')" style="font-size:15px; padding:10px 18px; border-radius:14px; background:#fefcbf; color:#b7791f;">🦷 在庫管理システムへ ➡</button>
+      <button type="button" class="btn" onclick="switchMode('stock')" style="font-size:15px; padding:10px 18px; background:#fef3c7; border-color:#f59e0b; color:#92400e;">🦷 在庫管理システムへ ➡</button>
       <div style="display:flex; gap:8px; align-items:center;">
-        <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:13px; padding:10px 14px; border-radius:14px;">🔑 再認証</button>
-        <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px; border-radius:14px;">👤 職員の登録・削除</button>
+        <button type="button" class="btn" onclick="openClinicReauth()" style="font-size:13px; padding:10px 14px;">🔑 再認証</button>
+        <button type="button" class="btn" onclick="openStaffModal()" style="font-size:15px; padding:10px 18px;">👤 職員の登録・削除</button>
       </div>
     </div>
     <div class="login-center">
-      <h1 class="login-title" style="color:#c53030;">🦷 ふくい歯科クリニック<br>器具修理依頼管理システム</h1>
+      <h1 class="login-title" style="color:#dc2626;">🦷 ふくい歯科クリニック<br>器具修理依頼管理システム</h1>
       <div class="clock" id="clock-rep">読み込み中...</div>
       <div style="max-width:420px; margin:0 auto 14px;">
         <div style="text-align:left; font-size:12px; font-weight:bold; margin-bottom:3px;">職員名を選択してください</div>
         <select id="rep-login-staff" onchange="checkRepStaffReady()"><option value="">-- 職員名を選択 --</option></select>
       </div>
-      <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#c53030; text-align:center;">
+      <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#dc2626; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
           <div>① 職員名を選択</div>
@@ -200,9 +202,9 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.9</span>
+      <span class="ver-text">Ver.1.6.9</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
-      <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
+      <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:16px 44px; font-size:22px;">入室 ➡</button>
     </div>
   </div>
 
@@ -212,12 +214,12 @@
     <div class="main-body">
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <strong style="font-size:19px; color:#b7791f;">🦷 在庫管理一覧</strong>
-          <span id="current-user-badge" style="background:#f6e05e; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:bold;"></span>
+          <strong style="font-size:19px; color:#b45309;">🦷 在庫管理一覧</strong>
+          <span id="current-user-badge" style="background:#fde68a; border:1.5px solid #d97706; color:#78350f; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:bold;"></span>
           <span id="print-filter-meta" class="print-only-meta"></span>
         </div>
         <div class="no-print" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sq" id="open-add-item-btn" style="padding:10px 16px; font-size:14.5px; margin-right:2px;">＋ 新規品目を登録</button>
+          <button type="button" class="btn btn-primary btn-sq" id="open-add-item-btn" style="padding:9px 16px; font-size:14.5px; margin-right:2px;">＋ 新規品目を登録</button>
           <select id="filter-vendor" class="sq-ctrl" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての注文先を表示</option></select>
           <select id="filter-cat" class="sq-ctrl" onchange="renderTable()" style="width:auto; padding:8px 10px; font-size:13px;">
             <option value="ALL">すべての分類を表示</option>
@@ -230,15 +232,15 @@
             <option value="その他">その他</option>
           </select>
           <button type="button" class="btn btn-sq" id="print-btn">🖨 一覧印刷</button>
-          <button type="button" class="btn btn-sq" id="open-consult-btn" style="background:#fed7d7; color:#c53030;">💬 相談あり</button>
+          <button type="button" class="btn btn-sq" id="open-consult-btn" style="background:#fee2e2; border-color:#ef4444; color:#b91c1c;">💬 相談あり</button>
           <input type="text" id="item-search" class="sq-ctrl" placeholder="品名で検索" oninput="renderTable()" style="width:150px; padding:8px 10px; font-size:13px;">
         </div>
       </div>
       <div id="edit-pick-banner" class="edit-pick-banner no-print">
         <span id="edit-pick-banner-text">✏️ 変更する品目を下の表から1つタップしてください</span>
-        <button type="button" class="btn btn-neu-sm btn-sq-sm" style="background:#fed7d7; color:#742a2a;" onclick="cancelEditPickMode()">✕ キャンセル</button>
+        <button type="button" class="btn btn-neu-sm btn-sq-sm" style="background:#fee2e2; border-color:#ef4444; color:#7f1d1d;" onclick="cancelEditPickMode()">✕ キャンセル</button>
       </div>
-      <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
+      <div id="status" style="color:#dc2626; font-size:12px; font-weight:bold; text-align:center;"></div>
       <div id="active-consult-bar" class="no-print" style="margin-bottom:4px;"></div>
       <div class="table-wrap">
         <table>
@@ -261,8 +263,8 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.9</span>
-      <button type="button" class="btn btn-sq no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
+      <span class="ver-text">Ver.1.6.9</span>
+      <button type="button" class="btn btn-sq no-print" id="exit-btn" style="padding:9px 28px; font-size:15px;">終了</button>
     </div>
   </div>
 
@@ -270,8 +272,8 @@
     <div class="main-body">
       <div class="top-bar">
         <div style="display:flex; align-items:center; gap:10px;">
-          <strong style="font-size:19px; color:#c53030;">🔧 器具修理依頼リスト</strong>
-          <span id="rep-user-badge" style="background:#fed7d7; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:bold;"></span>
+          <strong style="font-size:19px; color:#dc2626;">🔧 器具修理依頼リスト</strong>
+          <span id="rep-user-badge" style="background:#fee2e2; border:1.5px solid #ef4444; color:#7f1d1d; padding:4px 10px; border-radius:2px; font-size:12px; font-weight:bold;"></span>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <select id="rep-filter-vendor" onchange="renderRepList()" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての業者を表示</option></select>
@@ -287,11 +289,10 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.9</span>
-      <button type="button" class="btn btn-sq" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
+      <span class="ver-text">Ver.1.6.9</span>
+      <button type="button" class="btn btn-sq" id="rep-exit-btn" style="padding:9px 28px; font-size:15px;">終了</button>
     </div>
   </div>
-
 
 
     <!-- ここから s-5 -->
