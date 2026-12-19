@@ -162,7 +162,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.4</span>
+      <span class="ver-text">Ver.1.5.5</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -193,12 +193,11 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.4</span>
+      <span class="ver-text">Ver.1.5.5</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-red" id="rep-enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
   </div>
-
 
 
 
@@ -252,7 +251,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.4</span>
+      <span class="ver-text">Ver.1.5.5</span>
       <button type="button" class="btn no-print" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -278,7 +277,7 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.5.4</span>
+      <span class="ver-text">Ver.1.5.5</span>
       <button type="button" class="btn" id="rep-exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -474,11 +473,11 @@
     <div class="auth-box">
       <h3 style="margin:0 0 8px; color:#b7791f;">🔒 クリニック専用認証</h3>
       <p style="font-size:12px; color:#4a4231; margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>
-      <input type="password" id="clinic-pass-input" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:12px; text-align:center;">
-      <button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
+      <input type="text" id="clinic-pass-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="パスコードを入力" onkeydown="if(event.key==='Enter')saveClinicPass()" style="margin-bottom:8px; text-align:center; -webkit-text-security:disc;">
+      <div id="clinic-auth-err" style="font-size:12px; color:#e53e3e; font-weight:bold; min-height:18px; margin-bottom:8px;"></div>
+      <button type="button" class="btn btn-primary" id="clinic-pass-btn" onclick="saveClinicPass()" style="width:100%; padding:11px;">認証して開く</button>
     </div>
   </div>
-
 
 
   
@@ -489,20 +488,62 @@
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
     var appMode = "stock", currentUser = "", staffs = new Array(), items = new Array(), vendors = new Array(), repairs = new Array(), orderTargetId = null;
 
-    function getClinicPass() {
-      return localStorage.getItem("fdc_clinic_pass") || "";
+    function normalizeClinicPass(raw) {
+      return String(raw || "")
+        .replace(/[！-～]/g, function(s){ return String.fromCharCode(s.charCodeAt(0) - 0xFEE0); })
+        .replace(/\s+/g, "")
+        .toLowerCase();
     }
-    function saveClinicPass() {
-      var v = document.getElementById("clinic-pass-input").value.trim();
-      if (!v) return;
-      localStorage.setItem("fdc_clinic_pass", v);
-      document.getElementById("clinic-auth-modal").style.display = "none";
-      loadAll();
+    function getClinicPass() {
+      return normalizeClinicPass(localStorage.getItem("fdc_clinic_pass") || "");
+    }
+    async function saveClinicPass() {
+      var inp = document.getElementById("clinic-pass-input");
+      var errEl = document.getElementById("clinic-auth-err");
+      var btn = document.getElementById("clinic-pass-btn");
+      var v = normalizeClinicPass(inp ? inp.value : "");
+      if (!v) {
+        if (errEl) errEl.innerText = "パスコードを入力してください";
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.innerText = "認証確認中..."; }
+      if (errEl) errEl.innerText = "";
+      try {
+        var testRes = await fetch(SB_URL + "/staff?select=id&limit=1", {
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": "Bearer " + SB_KEY,
+            "Content-Type": "application/json",
+            "x-clinic-pass": v
+          }
+        });
+        if (!testRes.ok) {
+          if (errEl) errEl.innerText = "パスコードが正しくありません";
+          if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+          return;
+        }
+        var rows = await testRes.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          if (errEl) errEl.innerText = "パスコードが正しくありません（再確認してください）";
+          if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+          return;
+        }
+        localStorage.setItem("fdc_clinic_pass", v);
+        document.getElementById("clinic-auth-modal").style.display = "none";
+        if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+        loadAll();
+      } catch (e) {
+        if (errEl) errEl.innerText = "通信エラー：Wi-Fi接続を確認してください";
+        if (btn) { btn.disabled = false; btn.innerText = "認証して開く"; }
+      }
     }
     function openClinicReauth() {
-      document.getElementById("clinic-pass-input").value = "";
+      var inp = document.getElementById("clinic-pass-input");
+      var errEl = document.getElementById("clinic-auth-err");
+      if (inp) inp.value = "";
+      if (errEl) errEl.innerText = "";
       document.getElementById("clinic-auth-modal").style.display = "flex";
-      setTimeout(function(){ document.getElementById("clinic-pass-input").focus(); }, 50);
+      setTimeout(function(){ if (inp) inp.focus(); }, 50);
     }
     function checkClinicAuth() {
       if (!getClinicPass()) {
@@ -553,6 +594,7 @@
       opt = opt || {}; var h = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json", "x-clinic-pass": getClinicPass() };
       if (opt.headers) { for (var k in opt.headers) h[k] = opt.headers[k]; } opt.headers = h; return fetch(SB_URL + path, opt);
     }
+
 
 
 
